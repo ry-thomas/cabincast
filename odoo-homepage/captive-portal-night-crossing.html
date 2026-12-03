@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabinCast WiFi</title>
+    <link rel="stylesheet" href="/captiveportal-style.css">
+<style>
+/* ============================================================
+   CabinCast captive portal page, design "Night Crossing"
+   Same colours as the website. Only the look changed: the
+   page structure, IDs and scripts are the same as before.
+   Colours (change here): navy #0b1b33, amber #f5b83d, blue #1d4ed8
+   ============================================================ */
+
+/* Page: navy gradient (no outside picture, because this page loads before the guest is online) */
+html { min-height: 100%; }
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(160deg, #0b1b33 0%, #10305a 60%, #0e4a6b 100%) fixed !important;
+    color: #0b1b33;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body > main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    box-sizing: border-box;
+}
+
+/* The white card */
+body .portal-container {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 28px 24px 32px;
+    background: #fff !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35) !important;
+    text-align: center;
+}
+body .logo-container { margin: 0 0 8px; }
+body .logo-container img { max-width: 100%; height: auto; }
+body .welcome-content h1 {
+    margin: 8px 0 10px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0b1b33 !important;
+}
+body .welcome-content p {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #4a5a75 !important;
+}
+
+/* URL box: the address and the copy button */
+.url-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0 10px;
+    padding: 12px 14px;
+    background: #f4f7fc;
+    border: 2px solid #d5ddeb;
+    border-radius: 14px;
+    text-align: left;
+}
+/* Keep the URL on ONE line on narrow phones (the script at the bottom shrinks it further if needed).
+   To make the text bigger or smaller overall, change the numbers in clamp(). */
+.url-text {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: clamp(0.8em, 5vw, 1.1em);
+    font-weight: bold;
+    color: #1d4ed8;
+    white-space: nowrap;
+    overflow: hidden;
+    -webkit-user-select: all;
+    user-select: all;
+}
+.url-spacer { width: 44px; flex: none; }
+/* Very narrow phones: tighten the box so the URL gets more room */
+@media (max-width: 360px) {
+    .url-box { padding: 10px 8px; gap: 4px; }
+    .url-spacer { width: 36px; }
+    .copy-btn svg { width: 20px; height: 20px; }
+}
+
+/* Copy button: amber, same as the main buttons on the website */
+.copy-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    flex: none;
+    cursor: pointer;
+    background: #f5b83d;
+    color: #1a1200;
+    border: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s, transform .15s;
+}
+.copy-btn:hover { background: #ffc85c; transform: translateY(-1px); }
+.copy-btn:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.copy-btn svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---- "Copied!" message settings (change these numbers) ---- */
+:root {
+    --status-font-size: 1.15em;   /* size of the message text */
+    --status-fade: 0.6s;          /* how long the fade-in takes (0s = instant) */
+    --status-delay: 0s;           /* wait before it starts appearing */
+}
+.copy-status {
+    min-height: 1.6em;
+    font-size: var(--status-font-size);
+    font-weight: bold;
+    color: #0a7a3b;
+    opacity: 0;
+    transition: opacity var(--status-fade) ease var(--status-delay);
+}
+.copy-status.show { opacity: 1; }
+</style>
+</head>
+<body data-redirurl="$PORTAL_REDIRURL$">
+
+<main>
+    <div class="portal-container">
+
+        <div class="logo-container">
+            <img src="/captiveportal-cc-logo.png" alt="CabinCast Logo" style="width: 150px;">
+        </div>
+
+        <div class="welcome-content">
+            <h1>Welcome to Cabincast!</h1>
+            <p>Copy the URL below into your phone's web browser to connect.</p>
+
+            <div class="url-box">
+                <span class="url-spacer" aria-hidden="true"></span>
+                <span class="url-text" id="urlText">https://cabincast.com</span>
+                <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy URL">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="9" y="9" width="12" height="12" rx="2"/>
+                        <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="copy-status" id="copyStatus" role="status"></div>
+        </div>
+
+    </div>
+</main>
+
+<script>
+/* Printed QR vouchers: forward the code to the Odoo login page. */
+(function () {
+    var m = (document.body.dataset.redirurl || "").match(/voucher=([A-Za-z0-9_-]{1,64})/);
+    if (!m) { var q = new URLSearchParams(window.location.search).get('voucher'); if (q && /^[A-Za-z0-9_-]{1,64}$/.test(q)) m = [0, q]; }
+    if (m) window.location.replace("https://cabincast.com/voucher-login?voucher=" + encodeURIComponent(m[1]));
+})();
+</script>
+<script>
+(function () {
+    var url = "https://cabincast.com";
+    var status = document.getElementById('copyStatus');
+
+    function done(ok) {
+        status.textContent = ok
+            ? "Copied! Now open your browser and paste it."
+            : "Press and hold the address to copy it.";
+        status.classList.remove('show');
+        void status.offsetWidth;
+        status.classList.add('show');
+    }
+
+    function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, url.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done(ok);
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(url).then(function () { done(true); }, fallbackCopy);
+        } else {
+            fallbackCopy();
+        }
+    });
+})();
+</script>
+<!-- - - - - CHANGED: shrink the URL text until it fits on one line - - - - -
+     Runs on load, on rotate and on resize. Starts from the CSS size and
+     reduces it 0.5px at a time (never below 10px) until nothing is cut off. - - - - -->
+<script>
+(function () {
+    var el = document.getElementById('urlText');
+    function fit() {
+        el.style.fontSize = '';                       /* back to the CSS size */
+        var size = parseFloat(window.getComputedStyle(el).fontSize);
+        while (el.scrollWidth > el.clientWidth && size > 10) {
+            size -= 0.5;
+            el.style.fontSize = size + 'px';
+        }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', fit);
+})();
+</script>
+<!-- - - - - END CHANGED - - - - -->
+
+
+</body>
+</html>
