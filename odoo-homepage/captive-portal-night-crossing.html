@@ -13,16 +13,27 @@
    Colours (change here): navy #0b1b33, amber #f5b83d, blue #1d4ed8
    ============================================================ */
 
-/* Page: navy gradient (no outside picture, because this page loads before the guest is online) */
+/* Page: your background picture from /captiveportal-style.css is kept as it is.
+   A see-through navy layer sits on top of it so the card stands out.
+   More picture: lower the last number in rgba(...) below (0 = no tint). More navy: raise it (1 = solid). */
 html { min-height: 100%; }
 body {
     min-height: 100vh;
     margin: 0;
-    background: linear-gradient(160deg, #0b1b33 0%, #10305a 60%, #0e4a6b 100%) fixed !important;
     color: #0b1b33;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(160deg, rgba(11,27,51,.72) 0%, rgba(16,48,90,.62) 60%, rgba(14,74,107,.55) 100%);
+}
 body > main {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -38,7 +49,7 @@ body .portal-container {
     margin: 0 auto;
     box-sizing: border-box;
     padding: 28px 24px 32px;
-    background: #fff !important;
+    background: rgba(255,255,255,.96) !important;
     border: 0 !important;
     border-radius: 20px !important;
     box-shadow: 0 24px 60px rgba(0,0,0,.35) !important;
@@ -73,18 +84,28 @@ body .welcome-content p {
     border-radius: 14px;
     text-align: left;
 }
+/* Keep the URL on ONE line on narrow phones (the script at the bottom shrinks it further if needed).
+   To make the text bigger or smaller overall, change the numbers in clamp(). */
 .url-text {
     flex: 1;
     min-width: 0;
     text-align: center;
-    font-size: 1.1em;
+    font-size: clamp(0.8em, 5vw, 1.1em);
     font-weight: bold;
     color: #1d4ed8;
-    word-break: break-all;
+    white-space: nowrap;
+    overflow: hidden;
     -webkit-user-select: all;
     user-select: all;
 }
 .url-spacer { width: 44px; flex: none; }
+/* Very narrow phones: tighten the box so the URL gets more room */
+@media (max-width: 360px) {
+    .url-box { padding: 10px 8px; gap: 4px; }
+    .url-spacer { width: 36px; }
+    .copy-btn { width: 40px; height: 40px; }
+    .copy-btn svg { width: 20px; height: 20px; }
+}
 
 /* Copy button: amber, same as the main buttons on the website */
 .copy-btn {
@@ -207,6 +228,25 @@ var CC_SITE = "http://LAPTOP-IP:8089"; /* <-- put your laptop IP here */
             fallbackCopy();
         }
     });
+})();
+</script>
+<!-- Shrink the URL text until it fits on one line. Runs on load, on rotate and on resize.
+     Starts from the CSS size and reduces it 0.5px at a time (never below 10px) until nothing is cut off. -->
+<script>
+(function () {
+    var el = document.getElementById('urlText');
+    function fit() {
+        el.style.fontSize = '';                       /* back to the CSS size */
+        var size = parseFloat(window.getComputedStyle(el).fontSize);
+        while (el.scrollWidth > el.clientWidth && size > 10) {
+            size -= 0.5;
+            el.style.fontSize = size + 'px';
+        }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', fit);
+    window.addEventListener('orientationchange', fit);
 })();
 </script>
 
