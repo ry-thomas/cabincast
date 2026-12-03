@@ -133,7 +133,7 @@
   var realValue = "";
   var revealed = false;
   var peekTimer = null;
-  var DOT = "•";
+  var DOT = "\u2022";
 
   function dots(n) { return new Array(n + 1).join(DOT); }
   function render(peekLast) {
