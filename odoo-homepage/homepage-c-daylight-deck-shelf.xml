@@ -1,0 +1,103 @@
+<t name="Homepage" t-name="website.homepage">
+    <t t-call="website.layout">
+        <t t-set="pageName" t-value="'homepage'"/>
+        <div id="wrap" class="oe_structure oe_empty">
+<section class="ccc-hero o_colored_level pb0 pt0" data-name="CabinCast hero">
+<style>
+/* DESIGN C "Daylight Deck": light and high contrast so it stays readable on a phone in bright sun. Picture band on top, white panel below. */
+#wrap { background: #f3f6fb; }
+.ccc-hero { color: #0b1b33; }
+.ccc-band { padding: 56px 16px 112px; text-align: left;
+  background: linear-gradient(180deg, rgba(11,27,51,.55), rgba(11,27,51,.75)),
+  url("/web/image/1051-500338d3/ChatGPT%20Image%20Dec%2016%2C%202025%2C%2006_51_10%20AM.webp") center / cover no-repeat; }
+.ccc-wrap { max-width: 1120px; margin: 0 auto; }
+.ccc-band h1 { color: #fff !important; font-weight: 700; letter-spacing: -0.02em; line-height: 1.08; font-size: clamp(2rem, 5.5vw, 3.5rem); max-width: 640px; margin: 0 0 12px; }
+.ccc-band p { color: #eaf1fb; font-size: 1.15rem; line-height: 1.5; max-width: 520px; margin: 0; }
+.ccc-panel { position: relative; max-width: 1120px; margin: -72px auto 0; padding: 0 16px; }
+.ccc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.ccc-hero a.ccc-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-height: 160px; box-sizing: border-box; padding: 22px; border-radius: 18px; background: #fff; color: #0b1b33; text-decoration: none; text-align: left; box-shadow: 0 10px 30px rgba(11,27,51,.18); border: 2px solid transparent; transition: transform .15s, border-color .15s; }
+.ccc-hero a.ccc-tile:hover { transform: translateY(-3px); border-color: #1d4ed8; color: #0b1b33; }
+.ccc-hero a.ccc-tile strong { display: block; font-size: 1.3rem; }
+.ccc-hero a.ccc-tile span.ccc-sub { color: #4a5a75; font-size: .95rem; line-height: 1.4; }
+.ccc-hero a.ccc-tile span.ccc-go { font-weight: 700; color: #1d4ed8; }
+.ccc-hero a.ccc-tile.ccc-main { background: #1d4ed8; color: #fff; }
+.ccc-hero a.ccc-tile.ccc-main:hover { border-color: #0b1b33; color: #fff; }
+.ccc-hero a.ccc-tile.ccc-main span.ccc-sub { color: #dbe6ff; }
+.ccc-hero a.ccc-tile.ccc-main span.ccc-go { color: #fff; }
+.ccc-meta { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 16px 4px 0; font-size: .9rem; color: #4a5a75; text-align: left; }
+.ccc-meta a { color: #1d4ed8; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.ccc-hero a:focus-visible, .ccc-cta:focus-visible { outline: 3px solid #f5b83d; outline-offset: 3px; }
+.ccc-how { padding: 56px 16px; }
+.ccc-how .ccc-wrap h2 { color: #0b1b33; font-size: 2rem; margin: 0 0 24px; text-align: left; }
+.ccc-steps { display: flex; flex-wrap: wrap; gap: 24px; }
+.ccc-step { flex: 1 1 260px; text-align: left; border-top: 4px solid #1d4ed8; padding-top: 16px; }
+.ccc-step .ccc-n { font-size: 2.75rem; font-weight: 800; color: #1d4ed8; line-height: 1; display: block; margin-bottom: 6px; }
+.ccc-step h3 { color: #0b1b33; font-size: 1.15rem; margin: 0 0 6px; }
+.ccc-step p { color: #3b4a63; margin: 0; line-height: 1.55; }
+.ccc-ads { background: #0b1b33; padding: 56px 16px; }
+.ccc-ads .ccc-wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; text-align: left; }
+.ccc-ads h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 10px; }
+.ccc-ads p { color: #d3dff0; font-size: 1.1rem; margin: 0; max-width: 520px; }
+.ccc-cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: #f5b83d; color: #1a1200; font-weight: 700; text-decoration: none; }
+.ccc-cta:hover { background: #ffc85c; color: #1a1200; }
+</style>
+<div class="ccc-band"><div class="ccc-wrap">
+<h1>Watch movies and shows on your crossing.</h1>
+<p>Pick a voucher, enter your code, and press play. Everything streams from the server onboard.</p>
+</div></div>
+<div class="ccc-panel">
+<div class="ccc-grid">
+<a class="ccc-tile ccc-main" href="/pos-self/7?access_token=b3aee38003d340e0"><span><strong>Buy a voucher</strong><span class="ccc-sub">Packages and prices</span></span><span class="ccc-go">Choose a package →</span></a>
+<a class="ccc-tile" href="/voucher-login"><span><strong>I have a code</strong><span class="ccc-sub">Enter your voucher to connect</span></span><span class="ccc-go">Connect →</span></a>
+<a class="ccc-tile" href="/survey/start/a589a24e-e41e-4640-af39-1f5783ea1e98"><span><strong>Try a free pass</strong><span class="ccc-sub">Answer a short survey to get started</span></span><span class="ccc-go">Start survey →</span></a>
+</div>
+<div class="ccc-meta"><span>Already connected? <a href="https://movie.cabincast.com">Watch now</a> or <a href="/catalog">browse the catalog</a></span><span>By connecting you agree to our <a href="/privacy-policy">Terms of service</a>.</span></div>
+</div>
+</section>
+<!-- CAROUSEL 4 "Poster shelf": a row of movie posters, several visible at once (about 5 on desktop, 2 to 3 on phones). Swipe or scroll sideways, no script needed. In the editor: click a picture to replace it, click the title or genre line to retype it, duplicate a poster to add more, and set each poster's link to the movie page. Use portrait (2:3) pictures. -->
+<section class="cc-shelf pt24 pb24 o_colored_level" data-snippet="s_cc_poster_shelf" data-name="Poster shelf">
+<style>
+.cc-shelf { --cc-shelf-text: #0b1b33; --cc-shelf-sub: #4a5a75; }
+.cc-shelf .cc-shelf-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.cc-shelf h2 { color: var(--cc-shelf-text); font-size: 1.75rem; margin: 0 0 16px; text-align: left; }
+.cc-shelf .cc-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; -webkit-overflow-scrolling: touch; padding: 4px 0 16px; scrollbar-width: thin; scrollbar-color: #f5b83d transparent; }
+.cc-shelf .cc-poster { flex: 0 0 calc((100% - 16px * 1.5) / 2.5); scroll-snap-align: start; text-decoration: none; text-align: left; min-width: 0; }
+@media (min-width: 768px) { .cc-shelf .cc-poster { flex-basis: calc((100% - 16px * 3.5) / 4.5); } }
+@media (min-width: 1100px) { .cc-shelf .cc-poster { flex-basis: calc((100% - 16px * 4.5) / 5.5); } }
+.cc-shelf .cc-poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; display: block; transition: transform .2s; }
+.cc-shelf .cc-poster:hover img { transform: translateY(-4px); }
+.cc-shelf .cc-poster h3 { color: var(--cc-shelf-text); font-size: 1rem; margin: 10px 0 2px; }
+.cc-shelf .cc-poster p { color: var(--cc-shelf-sub); font-size: .875rem; margin: 0; }
+.cc-shelf a:focus-visible { outline: 3px solid #f5b83d; outline-offset: 3px; border-radius: 12px; }
+/* On a light page (design C) set: --cc-shelf-text: #0b1b33; --cc-shelf-sub: #4a5a75; */
+</style>
+<div class="cc-shelf-wrap">
+<h2>Now showing</h2>
+<div class="cc-row">
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_08" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Action · 2h 05m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_03" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Comedy · 1h 38m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_02" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Family · 1h 30m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_01" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Drama · 1h 52m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_04" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Thriller · 1h 47m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_05" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Animation · 1h 25m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_06" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Adventure · 2h 10m</p></a>
+</div>
+</div>
+</section>
+
+<section class="ccc-how" data-name="How it works">
+<div class="ccc-wrap"><h2>How it works</h2>
+<div class="ccc-steps">
+<div class="ccc-step"><span class="ccc-n">1</span><h3>Choose a voucher</h3><p>Buy a package that fits your trip, or take the free pass.</p></div>
+<div class="ccc-step"><span class="ccc-n">2</span><h3>Enter your code</h3><p>Type it in on the connect page to join the onboard server.</p></div>
+<div class="ccc-step"><span class="ccc-n">3</span><h3>Press play</h3><p>Open the movie catalog and pick something to watch.</p></div>
+</div></div>
+</section>
+<section class="ccc-ads" data-name="Advertise with us">
+<div class="ccc-wrap"><div><h2>Advertise with us</h2><p>Reach passengers while they are settled in and watching.</p></div>
+<a class="ccc-cta" href="/contactus">Get in touch</a></div>
+</section>
+
+</div>
+    </t>
+</t>
