@@ -1,0 +1,39 @@
+// ============================================================================
+// Privacy policy / terms page, design "Night Crossing"
+// Add at the END of the site SCSS. Uses the colour variables from the top of it.
+// Every rule starts with .cc-legal, so other pages are not affected.
+// The page's <div id="wrap"> needs the classes "cc-dark cc-legal".
+// ============================================================================
+
+// Page area: remove the Odoo background colour and the zigzag shape
+.cc-legal .s_table_of_content,
+.cc-legal .s_table_of_content.o_cc,
+.cc-legal .s_table_of_content.o_cc1 { background: transparent !important; color: $cc-text-soft; padding: 32px 16px 48px; }
+.cc-legal .o_we_shape { display: none !important; }
+.cc-legal .s_table_of_content .container { max-width: $cc-max; }
+
+// Left menu (jumps between Privacy Policy and Terms)
+.cc-legal .s_table_of_content_navbar_wrap,
+.cc-legal .s_table_of_content_navbar_wrap.o_cc,
+.cc-legal .s_table_of_content_navbar_wrap.o_cc1 { background: transparent !important; }
+.cc-legal .s_table_of_content_navbar .table_of_content_link {
+  background: transparent; color: $cc-text-soft; font-weight: 600; border-radius: 0 !important;
+  border: 0; border-left: 3px solid transparent; transition: background .15s, color .15s;
+}
+.cc-legal .s_table_of_content_navbar .table_of_content_link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.cc-legal .s_table_of_content_navbar .table_of_content_link.active { background: rgba(255,255,255,.12); color: #fff; border-left-color: $cc-amber; }
+.cc-legal .s_table_of_content_navbar .table_of_content_link:focus-visible { outline: 3px solid $cc-focus; outline-offset: -3px; }
+
+// Reading card: white, dark text, easy to read for long legal text
+.cc-legal .s_table_of_content_main {
+  background: #fff; color: $cc-ink; border-radius: 20px; padding: 24px 8px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.cc-legal .s_table_of_content_main .s_text_block { background: transparent; }
+.cc-legal .s_table_of_content_main h1,
+.cc-legal .s_table_of_content_main h2 { color: $cc-ink; font-weight: 700; }
+.cc-legal .s_table_of_content_main h4 { color: $cc-ink; font-weight: 700; margin-top: 28px; }
+.cc-legal .s_table_of_content_main p,
+.cc-legal .s_table_of_content_main li { color: #2b3a55; line-height: 1.65; }
+.cc-legal .s_table_of_content_main p.lead { color: $cc-ink-soft; }
+.cc-legal .s_table_of_content_main hr { border-color: #d5ddeb; opacity: 1; }
+.cc-legal .s_table_of_content_main a { color: $cc-blue; text-decoration: underline; }
