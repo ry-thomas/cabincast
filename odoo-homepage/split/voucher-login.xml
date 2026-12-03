@@ -1,0 +1,275 @@
+<t t-name="website.voucher-login">
+    <t t-call="website.layout">
+        <t t-set="no_header" t-value="True"/>
+        <t t-set="no_footer" t-value="True"/>
+        <div id="wrap" class="oe_structure oe_empty">
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!-- ADDED: the voucher login page (replaces what was on /voucher-login).
+     Everything between the two dashed lines is my work. Settings you may want to change are in the
+     CONFIG block near the bottom. The header/footer are already hidden by the two t-set lines above.
+     All styling lives in the site SCSS (login page section), not on this page. -->
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<section class="cc-vl" data-name="Voucher login page">
+
+<!-- Ad banner (filled in by the script from the ADS list in CONFIG) -->
+<div class="cc-ad" id="ccAdBox"><a id="ccAdLink" href="#"><img id="ccAdImg" alt="Advertisement"/></a></div>
+
+<div class="cc-vl-card">
+    <img class="cc-logo" t-attf-src="/web/image/website/#{website.id}/logo" alt="CabinCast"/>
+    <h2>Connect to CabinCast</h2>
+    <div class="cc-err" id="ccErr"/>
+
+    <!-- This form logs the user in: it posts straight to the pfSense portal.
+         Do not rename auth_user, auth_pass, redirurl, zone or accept. -->
+    <form id="ccForm" method="post" action="" class="">
+        <label class="cc-lbl" for="ccVoucher">Enter Voucher code:</label>
+
+
+
+        <div class="cc-wrapbox">
+            <input type="text" id="ccVoucher" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+            <button type="button" class="cc-eye" id="ccEye" aria-label="Show voucher code">
+                <svg id="ccEyeOpen" viewbox="0 0 24 24" style="display:none">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg id="ccEyeOff" viewbox="0 0 24 24">
+                    <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/>
+                    <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+            </button>
+        </div>
+
+        <input type="hidden" name="auth_user" id="ccUser"/>
+        <input type="hidden" name="auth_pass" id="ccPass"/>
+        <input type="hidden" name="redirurl" id="ccRedir"/>
+        <input type="hidden" name="zone" value="lobby"/>
+        <input type="hidden" name="accept" value="Continue"/>
+
+        <div class="cc-vl-terms"><label><input type="checkbox" id="ccTerms"/>
+            I agree to the <a id="ccTermsLink" href="/terms" target="_blank">Terms</a> and
+            <a id="ccPrivLink" href="/privacy-policy" target="_blank">Privacy Policy</a></label></div>
+
+
+
+
+        <a class="btn cc-btn" id="ccConnect" href="#connect">Connect</a>
+        <a class="cc-btn alt" id="ccFree" href="/survey/start/a589a24e-e41e-4640-af39-1f5783ea1e98">15 minute pass</a>
+        <a class="cc-btn alt" id="ccShop" href="/pos-self/7?access_token=b3aee38003d340e0">Purchase Voucher</a>
+
+
+
+        <input type="submit" style="display:none" tabindex="-1" aria-hidden="true"/>
+    </form>
+</div>
+
+<div class="cc-load" id="ccLoad"><i/>Connecting...</div>
+
+<script type="text/javascript">
+(function () {
+
+  /* ================================================================== */
+  /* CONFIG: the only part you may need to edit                          */
+  /* ================================================================== */
+  var CC = {
+    /* Ads: upload the ad images in Odoo, then list them here. Leave [] for no ad banner.
+       Example: [ {image: "/web/image/201/ad1.jpg", url: "/contactus"}, {image: "/web/image/202/ad2.jpg", url: "/contactus"} ] */
+    ADS: [],
+    AD_SECONDS: 5,                          /* seconds each ad stays on screen */
+
+    /* Your existing Terms and Privacy pages (check these addresses open the right pages) */
+    TERMS_URL: "/terms",
+    PRIVACY_URL: "/privacy-policy",
+
+    /* The Connected page the user lands on after a successful login.
+       CHANGED: must be the FULL address. pfSense does the redirect, so a short "/connected" would be
+       treated as a page on portal.cabincast.com and show the instructions page instead. */
+    CONNECTED_URL: "https://cabincast.com/connected",
+
+    /* Length of the free pass in minutes (the Connected page uses it for its countdown) */
+    FREE_MINUTES: 15,
+
+    /* Leave these unless your addresses change */
+    /* CHANGED: was port 8000. HAProxy on 8000 redirects to 8003, and a redirect drops the voucher.
+       The form must post straight to the real portal port, 8003. */
+    PORTAL_ACTION: "https://portal.cabincast.com:8003/index.php?zone=lobby",
+    /* CHANGED: SHOP_URL removed. The Purchase Voucher link is now edited on the button itself in the Odoo editor. */
+    FREE_VOUCHER: "free-session1"
+  };
+  /* ================================================================== */
+  /* END CONFIG                                                          */
+  /* ================================================================== */
+
+  function el(id) { return document.getElementById(id); }
+
+  /* Messages for the error codes sent back from the pfSense error page */
+  var MSG = {
+    ERR_FREE_SESSION_USED: "You have already used the 15 minute pass. Please purchase a voucher.",
+    ERR_GENERIC: "Login failed. Please check your voucher code and try again."
+  };
+
+  /* Apply the CONFIG settings to the page */
+  el("ccForm").action = CC.PORTAL_ACTION;
+  el("ccTermsLink").href = CC.TERMS_URL;
+  el("ccPrivLink").href = CC.PRIVACY_URL;
+  /* CHANGED: the Purchase Voucher link is no longer set here, so whatever link you set in the Odoo editor is kept. */
+
+  /* Rotating ads: random start, then switch every AD_SECONDS seconds */
+  if (CC.ADS.length) {
+    el("ccAdBox").style.display = "block";
+    var n = Math.floor(Math.random() * CC.ADS.length);
+    var showAd = function () { el("ccAdImg").src = CC.ADS[n].image; el("ccAdLink").href = CC.ADS[n].url; };
+    showAd();
+    if (CC.ADS.length &gt; 1) {
+      setInterval(function () { n = (n + 1) % CC.ADS.length; showAd(); }, CC.AD_SECONDS * 1000);
+    }
+  }
+
+  /* ----- ADDED: hidden voucher box (dots) with peek of the last character and the eye button -----
+     realValue holds the real code. The box shows dots; the newest character is visible for 0.6 seconds.
+     The eye button switches between dots and the real code. */
+  var box = el("ccVoucher");
+  var realValue = "";
+  var revealed = false;
+  var peekTimer = null;
+  var DOT = "•";
+
+  function dots(n) { return new Array(n + 1).join(DOT); }
+  function render(peekLast) {
+    if (revealed) { box.value = realValue; return; }
+    if (peekLast &amp;&amp; realValue.length) { box.value = dots(realValue.length - 1) + realValue.slice(-1); }
+    else { box.value = dots(realValue.length); }
+  }
+  function peek() {
+    render(true);
+    if (peekTimer) { clearTimeout(peekTimer); }
+    peekTimer = setTimeout(function () { render(false); peekTimer = null; }, 600);
+  }
+  function setReal(v) { realValue = v || ""; render(false); }
+
+  /* typing, deleting (removes the last character) and pasting */
+  box.addEventListener("beforeinput", function (ev) {
+    if (revealed) { return; }                       /* eye open: normal typing in the visible box */
+    if (ev.inputType === "insertText" &amp;&amp; ev.data) { ev.preventDefault(); realValue += ev.data; peek(); }
+    else if (ev.inputType === "deleteContentBackward" || ev.inputType === "deleteContentForward") {
+      ev.preventDefault(); realValue = realValue.slice(0, -1); render(false);
+    }
+  });
+  box.addEventListener("paste", function (ev) {
+    if (revealed) { return; }
+    ev.preventDefault();
+    var t = (ev.clipboardData || window.clipboardData).getData("text");
+    realValue += t; render(false);
+  });
+  /* backup for keyboards that do not send the events above (some phone keyboards) */
+  box.addEventListener("input", function () {
+    var v = box.value;
+    if (revealed) { realValue = v; return; }
+    if (v.length &lt; realValue.length) { realValue = realValue.slice(0, v.length); render(false); }
+    else { realValue += v.split(DOT).join(""); peek(); }
+  });
+
+  /* the eye button */
+  el("ccEye").addEventListener("click", function () {
+    revealed = !revealed;
+    if (peekTimer) { clearTimeout(peekTimer); peekTimer = null; }
+    render(false);
+    el("ccEyeOpen").style.display = revealed ? "" : "none";
+    el("ccEyeOff").style.display = revealed ? "none" : "";
+    el("ccEye").setAttribute("aria-label", revealed ? "Hide voucher code" : "Show voucher code");
+  });
+  /* ----- END ADDED ----- */
+
+  var params = new URLSearchParams(window.location.search);
+  var err = el("ccErr");
+  function showErr(t) { err.textContent = t; err.style.display = "block"; }
+
+  /* Builds the Connected page address. It carries the login time so that page can show a timer.
+     (The "and" character is built with String.fromCharCode(38) because Odoo pages cannot contain it directly.) */
+  function connectedUrl(isFree) {
+    var amp = String.fromCharCode(38);
+    var parts = ["connected=1", "type=" + (isFree ? "free" : "voucher"), "start=" + Date.now()];
+    if (isFree) { parts.push("minutes=" + CC.FREE_MINUTES); }
+    return CC.CONNECTED_URL + "?" + parts.join(amp);
+  }
+
+  /* Check the terms box, show the "Connecting..." overlay and send the form to pfSense */
+  function send(code, isFree) {
+    if (!el("ccTerms").checked) { showErr("Please accept the Terms and Privacy Policy."); return; }
+    el("ccUser").value = code;
+    el("ccPass").value = code;
+    el("ccRedir").value = connectedUrl(isFree);
+    el("ccLoad").style.display = "flex";
+    el("ccForm").submit();
+    /* Safety: if nothing happens within 20 seconds (for example the phone is not on the CabinCast Wi-Fi),
+       hide the "Connecting..." screen and tell the user, so the page never gets stuck. */
+    setTimeout(function () {
+      el("ccLoad").style.display = "none";
+      showErr("Could not connect. Make sure you are on the CabinCast Wi-Fi and try again.");
+    }, 20000);
+  }
+
+  /* An error code in the address (?error=...) comes from the pfSense error page */
+  var e = params.get("error");
+  if (e) { showErr(MSG[e] || MSG.ERR_GENERIC); }
+
+  /* ----- CHANGED: Connect and 15 minute pass are now editable Odoo buttons (links) -----
+     A button only does its login action while its link is still #connect / #free-pass.
+     If you change the link in the Odoo editor to a real address, the button just opens that address.
+     Clicks do nothing while you are in the Odoo editor, so editing never sends a login. */
+  function inEditor() { return !!document.querySelector(".editor_enable"); }
+
+  function connectNow() {
+    var v = realValue.trim();   /* read the real code, not the dots */
+    if (!v) { showErr("Please enter a voucher code."); return; }
+    send(v, false);
+  }
+
+  /* Enter key in the box, or the hidden submit */
+  el("ccForm").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (inEditor()) { return; }
+    connectNow();
+  });
+
+  el("ccConnect").addEventListener("click", function (ev) {
+    if (inEditor()) { return; }
+    if (this.getAttribute("href") !== "#connect") { return; }   /* link was changed: just follow it */
+    ev.preventDefault();
+    connectNow();
+  });
+
+  el("ccFree").addEventListener("click", function (ev) {
+    if (inEditor()) { return; }
+    if (this.getAttribute("href") !== "#free-pass") { return; }   /* link was changed: just follow it */
+    ev.preventDefault();
+    send(CC.FREE_VOUCHER, true);
+  });
+  /* ----- END CHANGED ----- */
+
+  /* ?pass=free (from a homepage button): highlight the 15 minute pass button */
+  if (params.get("pass") === "free") { el("ccFree").classList.add("glow"); }
+
+  /* ?voucher=CODE (printed QR codes): fill the code, tick the terms box and log in straight away */
+  var q = params.get("voucher");
+  if (q) {
+    if (/^[A-Za-z0-9_-]{1,64}$/.test(q)) {
+      setReal(q);                 /* CHANGED: fills the hidden box */
+      el("ccTerms").checked = true;
+      send(q, false);
+    }
+  }
+
+  /* Back button: hide the "Connecting..." overlay if the browser restores this page */
+  window.addEventListener("pageshow", function () { el("ccLoad").style.display = "none"; });
+
+})();
+</script>
+</section>
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+<!-- END ADDED: voucher login page -->
+<!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+        </div>
+    </t>
+</t>
