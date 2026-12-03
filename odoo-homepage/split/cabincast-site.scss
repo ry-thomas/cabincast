@@ -1,0 +1,271 @@
+// ============================================================================
+// CabinCast site styles, design "Night Crossing"
+// Homepage, catalog, genre pages (Action, Drama, ...), voucher login page,
+// privacy policy / terms page. Replace the whole site SCSS with this file, once. Every rule is
+// scoped to a .cc-* class, or to #wrap.cc-dark, so other pages on the site
+// are not affected. Each page template needs class "cc-dark" on <div id="wrap">.
+// ============================================================================
+
+// ---- Colours: change them here and every section follows ------------------
+$cc-navy-deep:   #081426;   // page background, advertise strip
+$cc-navy:        #0f2036;   // "How it works" strip
+$cc-navy-card:   #14294a;   // step cards
+$cc-navy-line:   #243d63;   // step card border
+$cc-ink:         #0b1b33;   // dark text on white
+$cc-ink-soft:    #4a5a75;   // secondary text on white
+$cc-text-soft:   #d3dff0;   // secondary text on dark
+$cc-text-softer: #c5d3e8;
+$cc-amber:       #f5b83d;   // main button
+$cc-amber-hover: #ffc85c;
+$cc-amber-ink:   #1a1200;
+$cc-blue:        #1d4ed8;   // connect / numbers
+$cc-blue-hover:  #1a3fae;
+$cc-sky:         #9fd8ff;   // pill
+$cc-focus:       #ffd27a;
+$cc-max:         1120px;
+
+// Hero picture (used by the homepage and by the catalog/genre header)
+$cc-hero-overlay: linear-gradient(160deg, rgba(11,27,51,.93) 0%, rgba(16,48,90,.86) 60%, rgba(14,74,107,.80) 100%);
+$cc-hero-photo: url("/web/image/1051-500338d3/ChatGPT%20Image%20Dec%2016%2C%202025%2C%2006_51_10%20AM.webp");
+
+#wrap.cc-dark { background: $cc-navy-deep; }
+
+// ---- Shared layout --------------------------------------------------------
+.cc-inner { max-width: $cc-max; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+
+// ---- Hero -----------------------------------------------------------------
+.cc-hero {
+  position: relative; color: #fff; padding: 48px 16px 64px;
+  background: $cc-hero-overlay, $cc-hero-photo center / cover no-repeat;
+}
+.cc-copy { flex: 1 1 420px; min-width: 0; text-align: left; }
+.cc-pill { display: inline-block; font-size: 14px; font-weight: 600; color: $cc-sky; border: 1px solid rgba(159,216,255,.45); padding: 6px 14px; border-radius: 999px; }
+.cc-hero h1.cc-title { color: #fff !important; text-align: left; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; font-size: clamp(2rem, 5vw, 3.5rem); margin: 20px 0 16px; max-width: 560px; }
+.cc-hero p.cc-lead { color: $cc-text-soft; font-size: 1.15rem; line-height: 1.55; margin: 0 0 28px; max-width: 480px; }
+.cc-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.cc-hero a.cc-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid rgba(255,255,255,.6); border-radius: 12px; color: #fff; font-weight: 600; text-decoration: none; }
+.cc-hero a.cc-ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+.cc-hero a:focus-visible { outline: 3px solid $cc-focus; outline-offset: 2px; }
+
+// ---- Action card ----------------------------------------------------------
+.cc-card { flex: 0 1 440px; width: 100%; max-width: 440px; box-sizing: border-box; background: #fff; color: $cc-ink; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35); text-align: left; }
+.cc-card h2 { margin: 0; font-size: 1.5rem; color: $cc-ink; }
+.cc-card a { text-decoration: none; }
+.cc-card a.cc-buy { display: block; min-height: 68px; box-sizing: border-box; padding: 14px 20px; border-radius: 14px; background: $cc-amber; color: $cc-amber-ink; transition: transform .15s, background .15s; }
+.cc-card a.cc-buy:hover { background: $cc-amber-hover; transform: translateY(-2px); color: $cc-amber-ink; }
+.cc-card a.cc-buy strong { display: block; font-size: 1.2rem; }
+.cc-card a.cc-buy small { display: block; font-size: .875rem; color: #3d2c00; }
+.cc-or { display: flex; align-items: center; gap: 12px; color: $cc-ink-soft; font-size: .875rem; }
+.cc-or::before, .cc-or::after { content: ""; flex: 1; height: 1px; background: #d5ddeb; }
+.cc-card a.cc-code { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; background: $cc-blue; color: #fff; font-weight: 600; font-size: 1.05rem; transition: background .15s; }
+.cc-card a.cc-code:hover { background: $cc-blue-hover; color: #fff; }
+.cc-card a.cc-free { display: block; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border: 2px solid #d5ddeb; border-radius: 12px; color: $cc-blue; font-weight: 600; transition: background .15s; }
+.cc-card a.cc-free:hover { background: #eef3fc; }
+.cc-card a.cc-free small { display: block; font-weight: 400; font-size: .875rem; color: $cc-ink-soft; }
+.cc-card p.cc-terms { margin: 0; font-size: .8125rem; color: $cc-ink-soft; line-height: 1.5; }
+.cc-card p.cc-terms a { color: $cc-blue; text-decoration: underline; }
+
+// ---- Poster shelf ("Now showing") ----------------------------------------
+$shelf-text: #fff;
+.cc-shelf .cc-shelf-wrap { max-width: $cc-max; margin: 0 auto; padding: 0 16px; }
+.cc-shelf h2 { color: $shelf-text; font-size: 1.75rem; margin: 0 0 16px; text-align: left; }
+.cc-shelf .cc-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 4px 0 16px; scrollbar-width: thin; scrollbar-color: $cc-amber transparent; }
+// Poster width: about 2.5 posters on phones, 4.5 on tablets, 5.5 on desktop (the half poster hints that it scrolls)
+.cc-shelf .cc-poster { flex: 0 0 calc((100% - 24px) / 2.5); scroll-snap-align: start; text-decoration: none; min-width: 0; }
+@media (min-width: 768px)  { .cc-shelf .cc-poster { flex-basis: calc((100% - 56px) / 4.5); } }
+@media (min-width: 1100px) { .cc-shelf .cc-poster { flex-basis: calc((100% - 72px) / 5.5); } }
+.cc-shelf .cc-poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; display: block; transition: transform .2s; }
+.cc-shelf .cc-poster:hover img { transform: translateY(-4px); }
+// Caption under each poster (a heading in the page): always white and centred
+.cc-shelf .cc-poster h2,
+.cc-shelf .cc-poster h3,
+.cc-shelf .cc-poster p { color: $shelf-text !important; font-size: 1.05rem; font-weight: 600; margin: 10px 0 0; text-align: center; }
+.cc-shelf a:focus-visible { outline: 3px solid $cc-amber; outline-offset: 3px; border-radius: 12px; }
+
+// ---- How it works ---------------------------------------------------------
+.cc-how { background: $cc-navy; color: #fff; padding: 48px 16px; }
+.cc-how .cc-inner { display: block; }
+.cc-how h2 { font-size: 2rem; margin: 0 0 24px; color: #fff; text-align: left; }
+.cc-steps { display: flex; flex-wrap: wrap; gap: 20px; }
+.cc-step { flex: 1 1 260px; background: $cc-navy-card; border: 1px solid $cc-navy-line; border-radius: 16px; padding: 24px; text-align: left; }
+.cc-step span.cc-num { width: 40px; height: 40px; border-radius: 50%; background: $cc-blue; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.cc-step h3 { margin: 0 0 6px; font-size: 1.15rem; color: #fff; }
+.cc-step p { margin: 0; color: $cc-text-softer; line-height: 1.55; }
+
+// ---- Advertise with us ----------------------------------------------------
+.cc-ads { background: $cc-navy-deep; color: #fff; padding: 56px 16px; }
+.cc-ads .cc-inner { justify-content: space-between; }
+.cc-ads h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.75rem); margin: 0 0 12px; text-align: left; }
+.cc-ads p { color: $cc-text-soft; font-size: 1.1rem; line-height: 1.55; margin: 0; max-width: 560px; }
+.cc-ads a.cc-cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: $cc-amber; color: $cc-amber-ink; font-weight: 700; text-decoration: none; }
+.cc-ads a.cc-cta:hover { background: $cc-amber-hover; color: $cc-amber-ink; }
+
+// ============================================================================
+// Catalog and genre pages (Action, Drama, ...)
+// ============================================================================
+
+// ---- Header ---------------------------------------------------------------
+.cc-cat-hero {
+  color: #fff; padding: 48px 16px 40px; text-align: left;
+  background: $cc-hero-overlay, $cc-hero-photo center / cover no-repeat;
+}
+.cc-cat-inner { max-width: $cc-max; margin: 0 auto; }
+.cc-cat-pill { display: inline-block; font-size: 14px; font-weight: 600; color: $cc-sky; border: 1px solid rgba(159,216,255,.45); padding: 6px 14px; border-radius: 999px; }
+.cc-cat-hero h1 { color: #fff !important; text-align: left; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; font-size: clamp(2rem, 5vw, 3.25rem); margin: 18px 0 12px; }
+.cc-cat-hero p.cc-cat-lead { color: $cc-text-soft; font-size: 1.15rem; line-height: 1.55; margin: 0 0 24px; max-width: 540px; }
+
+// Genre buttons: All movies, Action, Drama, Family, Romance, Thriller (the current page's button gets class cc-on)
+.cc-chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; }
+.cc-cat-hero a.cc-chip { margin: 0 !important; font-size: 1rem; line-height: 1.2; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid rgba(255,255,255,.5); border-radius: 999px; color: #fff; font-weight: 600; text-decoration: none; transition: background .15s; }
+.cc-cat-hero a.cc-chip:hover { background: rgba(255,255,255,.12); color: #fff; }
+.cc-cat-hero a.cc-chip.cc-on { background: $cc-amber; border-color: $cc-amber; color: $cc-amber-ink; }
+.cc-cat-hero a:focus-visible,
+.cc-cat-cta a:focus-visible,
+.cc-cat-grid a:focus-visible { outline: 3px solid $cc-focus; outline-offset: 3px; }
+
+// ---- Poster grid ----------------------------------------------------------
+.cc-cat-grid-sec { background: $cc-navy-deep; padding: 40px 16px 48px; }
+.cc-cat-grid-sec h2 { max-width: $cc-max; margin: 0 auto 20px; color: #fff; font-size: 1.75rem; text-align: left; }
+.cc-cat-grid { max-width: $cc-max; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (min-width: 640px) { .cc-cat-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 992px) { .cc-cat-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.cc-cat-grid .cc-movie { display: block; text-decoration: none; min-width: 0; }
+.cc-cat-grid .cc-movie img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .2s; }
+.cc-cat-grid .cc-movie:hover img { transform: translateY(-4px); }
+// Optional caption under a poster (add a heading or paragraph inside the poster link)
+.cc-cat-grid .cc-movie h2,
+.cc-cat-grid .cc-movie h3,
+.cc-cat-grid .cc-movie p { color: #fff !important; font-size: 1.05rem; font-weight: 600; margin: 10px 0 0; text-align: center; }
+
+// ---- "Ready to watch?" strip ---------------------------------------------
+.cc-cat-cta { background: $cc-navy; color: #fff; padding: 48px 16px; }
+.cc-cat-cta .cc-cat-inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.cc-cat-cta h2 { color: #fff; font-size: clamp(1.6rem, 4vw, 2.25rem); margin: 0 0 8px; text-align: left; }
+.cc-cat-cta p { color: $cc-text-softer; font-size: 1.05rem; margin: 0; max-width: 520px; }
+.cc-cat-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.cc-cat-cta .cc-cat-links a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+.cc-cat-cta a.cc-b1 { background: $cc-amber; color: $cc-amber-ink; }
+.cc-cat-cta a.cc-b1:hover { background: $cc-amber-hover; color: $cc-amber-ink; }
+.cc-cat-cta a.cc-b2 { background: $cc-blue; color: #fff; }
+.cc-cat-cta a.cc-b2:hover { background: $cc-blue-hover; color: #fff; }
+
+// ============================================================================
+// Voucher login page (/voucher-login). Page markup uses .cc-vl, no cc-dark needed
+// ============================================================================
+$cc-login-photo: url("/web/image/1052-bb044ccd/ChatGPT%20Image%20Dec%2016%2C%202025%2C%2006_51_10%20AM.webp");
+
+// Full-screen area: navy tint over the photo, same look as the homepage hero
+.cc-vl {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: 24px 12px; box-sizing: border-box; color: $cc-ink;
+  background: $cc-hero-overlay, $cc-login-photo center / cover no-repeat;
+}
+
+// Ad banner above the card (the script shows it only when ads are configured)
+.cc-vl .cc-ad { width: 85%; max-width: 400px; height: 75px; border-radius: 16px; overflow: hidden; display: none;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35); background: rgba(255,255,255,.7); }
+.cc-vl .cc-ad img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+// The card. --cc-opacity: 1 = solid white, lower = see-through
+.cc-vl .cc-vl-card {
+  --cc-opacity: 0.96;
+  width: 85%; max-width: 400px; box-sizing: border-box; padding: 28px 24px; text-align: center;
+  background: rgba(255,255,255,var(--cc-opacity)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.cc-vl .cc-logo { width: 150px; height: auto; margin-bottom: 12px; }
+.cc-vl h2 { margin: 0 0 16px; font-size: 1.5rem; font-weight: 700; color: $cc-ink; }
+.cc-vl label.cc-lbl { display: block; margin-bottom: 8px; font-weight: 600; color: $cc-ink; }
+
+// Voucher input
+.cc-vl input[type=text] { width: 100%; box-sizing: border-box; padding: 14px; border: 2px solid #d5ddeb; border-radius: 12px;
+  font-size: 1.05rem; text-align: center; color: $cc-ink; background: #fff; }
+.cc-vl input[type=text]:focus { outline: none; border-color: $cc-blue; box-shadow: 0 0 0 3px rgba(29,78,216,.2); }
+
+// Hidden-code box with the eye button on the right
+.cc-vl .cc-wrapbox { position: relative; }
+.cc-vl .cc-wrapbox input[type=text] { padding-left: 46px; padding-right: 46px; letter-spacing: 2px; }
+.cc-vl .cc-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: none; border: none;
+  cursor: pointer; padding: 8px; color: $cc-ink-soft; display: flex; align-items: center; }
+.cc-vl .cc-eye:hover { color: $cc-ink; }
+.cc-vl .cc-eye:focus-visible { outline: 3px solid $cc-focus; outline-offset: 2px; border-radius: 8px; }
+.cc-vl .cc-eye svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+// Terms checkbox line
+.cc-vl .cc-vl-terms { margin: 16px 0 6px; text-align: left; font-size: .9rem; color: $cc-ink-soft; line-height: 1.5; }
+.cc-vl .cc-vl-terms input { transform: scale(1.3); margin-right: 10px; accent-color: $cc-blue; }
+.cc-vl .cc-vl-terms a { color: $cc-blue; text-decoration: underline; }
+
+// Buttons: Connect = blue, 15 minute pass = outline, Purchase Voucher = amber
+.cc-vl .cc-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; box-sizing: border-box; min-height: 52px;
+  margin: 10px 0 0; padding: 12px 16px; border: 2px solid $cc-blue; border-radius: 12px; background: $cc-blue; color: #fff;
+  font-size: 1.05rem; font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center; cursor: pointer;
+  transition: background .15s, transform .15s;
+}
+.cc-vl .cc-btn:hover,
+.cc-vl .cc-btn:active,
+.cc-vl .cc-btn:focus { background: $cc-blue-hover; border-color: $cc-blue-hover; color: #fff; text-decoration: none; }
+.cc-vl .cc-btn:hover { transform: translateY(-2px); }
+.cc-vl .cc-btn:focus-visible { outline: 3px solid $cc-focus; outline-offset: 2px; }
+
+.cc-vl .cc-btn.alt { background: #fff; border-color: #d5ddeb; color: $cc-blue; }
+.cc-vl .cc-btn.alt:hover,
+.cc-vl .cc-btn.alt:active,
+.cc-vl .cc-btn.alt:focus { background: #eef3fc; border-color: #d5ddeb; color: $cc-blue; }
+
+.cc-vl #ccShop { background: $cc-amber; border-color: $cc-amber; color: $cc-amber-ink; }
+.cc-vl #ccShop:hover,
+.cc-vl #ccShop:active,
+.cc-vl #ccShop:focus { background: $cc-amber-hover; border-color: $cc-amber-hover; color: $cc-amber-ink; }
+
+.cc-vl .cc-btn.glow { box-shadow: 0 0 0 4px rgba(29,78,216,.35); }   // used when the address has ?pass=free
+
+// Error box
+.cc-vl .cc-err { display: none; margin-bottom: 14px; padding: 12px; border: 1px solid #f1b0b0; background: #fdecec;
+  color: #a31515; border-radius: 12px; font-weight: 600; font-size: .95rem; text-align: left; }
+
+// Full-screen "Connecting..." overlay
+.cc-vl .cc-load { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(8,20,38,.92); z-index: 99999;
+  display: none; align-items: center; justify-content: center; flex-direction: column; font-weight: 700; color: #fff; }
+.cc-vl .cc-load i { width: 44px; height: 44px; margin-bottom: 14px; border: 4px solid rgba(255,255,255,.25); border-top-color: $cc-amber;
+  border-radius: 50%; animation: ccspin .8s linear infinite; }
+@keyframes ccspin { to { transform: rotate(360deg); } }
+
+// ============================================================================
+// Privacy policy / terms page. #wrap needs the classes "cc-dark cc-legal"
+// ============================================================================
+// ============================================================================
+
+// Page area: remove the Odoo background colour and the zigzag shape
+.cc-legal .s_table_of_content,
+.cc-legal .s_table_of_content.o_cc,
+.cc-legal .s_table_of_content.o_cc1 { background: transparent !important; color: $cc-text-soft; padding: 32px 16px 48px; }
+.cc-legal .o_we_shape { display: none !important; }
+.cc-legal .s_table_of_content .container { max-width: $cc-max; }
+
+// Left menu (jumps between Privacy Policy and Terms)
+.cc-legal .s_table_of_content_navbar_wrap,
+.cc-legal .s_table_of_content_navbar_wrap.o_cc,
+.cc-legal .s_table_of_content_navbar_wrap.o_cc1 { background: transparent !important; }
+.cc-legal .s_table_of_content_navbar .table_of_content_link {
+  background: transparent; color: $cc-text-soft; font-weight: 600; border-radius: 0 !important;
+  border: 0; border-left: 3px solid transparent; transition: background .15s, color .15s;
+}
+.cc-legal .s_table_of_content_navbar .table_of_content_link:hover { background: rgba(255,255,255,.08); color: #fff; }
+.cc-legal .s_table_of_content_navbar .table_of_content_link.active { background: rgba(255,255,255,.12); color: #fff; border-left-color: $cc-amber; }
+.cc-legal .s_table_of_content_navbar .table_of_content_link:focus-visible { outline: 3px solid $cc-focus; outline-offset: -3px; }
+
+// Reading card: white, dark text, easy to read for long legal text
+.cc-legal .s_table_of_content_main {
+  background: #fff; color: $cc-ink; border-radius: 20px; padding: 24px 8px; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.cc-legal .s_table_of_content_main .s_text_block { background: transparent; }
+.cc-legal .s_table_of_content_main h1,
+.cc-legal .s_table_of_content_main h2 { color: $cc-ink; font-weight: 700; }
+.cc-legal .s_table_of_content_main h4 { color: $cc-ink; font-weight: 700; margin-top: 28px; }
+.cc-legal .s_table_of_content_main p,
+.cc-legal .s_table_of_content_main li { color: #2b3a55; line-height: 1.65; }
+.cc-legal .s_table_of_content_main p.lead { color: $cc-ink-soft; }
+.cc-legal .s_table_of_content_main hr { border-color: #d5ddeb; opacity: 1; }
+.cc-legal .s_table_of_content_main a { color: $cc-blue; text-decoration: underline; }
