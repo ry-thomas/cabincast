@@ -18,5 +18,5 @@ car4 = (parts / "car4.xml").read_text()
 for k, n in names.items():
     body = (parts / f"body-{k}.xml").read_text().replace("<!--CAROUSEL-->", car4)
     if k == "c":
-        body = body.replace("--cc-shelf-text: #fff; --cc-shelf-sub: #c5d3e8;", "--cc-shelf-text: #0b1b33; --cc-shelf-sub: #4a5a75;")
+        body = body.replace("--cc-shelf-text: #fff; --cc-shelf-sub: #fff;", "--cc-shelf-text: #0b1b33; --cc-shelf-sub: #4a5a75;")
     (here / f"homepage-{k}-{n}-shelf.xml").write_text(wrap(body))

@@ -1,7 +1,7 @@
 <!-- CAROUSEL 4 "Poster shelf": a row of movie posters, several visible at once (about 5 on desktop, 2 to 3 on phones). Swipe or scroll sideways, no script needed. In the editor: click a picture to replace it, click the title or genre line to retype it, duplicate a poster to add more, and set each poster's link to the movie page. Use portrait (2:3) pictures. -->
 <section class="cc-shelf pt24 pb24 o_colored_level" data-name="Poster shelf">
 <style>
-.cc-shelf { --cc-shelf-text: #fff; --cc-shelf-sub: #c5d3e8; }
+.cc-shelf { --cc-shelf-text: #fff; --cc-shelf-sub: #fff; }
 .cc-shelf .cc-shelf-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .cc-shelf h2 { color: var(--cc-shelf-text); font-size: 1.75rem; margin: 0 0 16px; text-align: left; }
 .cc-shelf .cc-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; -webkit-overflow-scrolling: touch; padding: 4px 0 16px; scrollbar-width: thin; scrollbar-color: #f5b83d transparent; }
@@ -10,8 +10,8 @@
 @media (min-width: 1100px) { .cc-shelf .cc-poster { flex-basis: calc((100% - 16px * 4.5) / 5.5); } }
 .cc-shelf .cc-poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; display: block; transition: transform .2s; }
 .cc-shelf .cc-poster:hover img { transform: translateY(-4px); }
-.cc-shelf .cc-poster h3 { color: var(--cc-shelf-text); font-size: 1rem; margin: 10px 0 2px; }
-.cc-shelf .cc-poster p { color: var(--cc-shelf-sub); font-size: .875rem; margin: 0; }
+.cc-shelf .cc-poster h3 { color: var(--cc-shelf-text) !important; font-size: 1rem; margin: 10px 0 2px; }
+.cc-shelf .cc-poster p { color: var(--cc-shelf-sub) !important; font-size: .875rem; margin: 0; }
 .cc-shelf a:focus-visible { outline: 3px solid #f5b83d; outline-offset: 3px; border-radius: 12px; }
 /* On a light page (design C) set: --cc-shelf-text: #0b1b33; --cc-shelf-sub: #4a5a75; */
 </style>
