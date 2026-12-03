@@ -1,0 +1,44 @@
+<t t-name="website.thriller">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty cc-dark">
+<section class="cc-cat-hero o_colored_level pb16 pt16" data-name="Genre header">
+<div class="cc-cat-inner"><h1>Thriller movies</h1>
+<p class="cc-cat-lead">Edge-of-your-seat picks. Pick one and press play.</p>
+<div class="cc-chips" data-name="Genre buttons">
+<a class="btn cc-chip" href="/catalog" data-snippet="s_button" data-name="Button">All movies</a>
+<a class="btn cc-chip" href="/action" data-snippet="s_button" data-name="Button">Action</a>
+<a class="btn cc-chip" href="/drama" data-snippet="s_button" data-name="Button">Drama</a>
+<a class="btn cc-chip" href="/family" data-snippet="s_button" data-name="Button">Family</a>
+<a class="btn cc-chip" href="/romance" data-snippet="s_button" data-name="Button">Romance</a>
+<a class="btn cc-chip cc-on" href="/thriller" data-snippet="s_button" data-name="Button">Thriller</a>
+</div>
+</div>
+</section>
+
+<section class="cc-cat-grid-sec o_colored_level" data-name="Movie posters">
+<h2>Thriller</h2>
+
+<div class="cc-cat-grid">
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_01" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_02" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_03" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_04" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_05" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_06" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_07" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+<a class="cc-movie" href="https://movie.cabincast.com"><img class="img img-fluid" src="/web/image/website.library_image_08" alt="Movie poster" loading="lazy" data-mimetype="image/jpeg"/></a>
+</div>
+</section>
+
+<section class="cc-cat-cta" data-name="Get a voucher">
+<div class="cc-cat-inner">
+<div><h2>Ready to watch?</h2><p>Pick a voucher, enter your code, and press play.</p></div>
+<div class="cc-cat-links">
+<a class="cc-b1" href="/pos-self/7?access_token=b3aee38003d340e0">Buy a voucher</a>
+<a class="cc-b2" href="/voucher-login">I have a code</a>
+</div>
+</div>
+</section>
+</div>
+    </t>
+</t>
