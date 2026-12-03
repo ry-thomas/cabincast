@@ -1,0 +1,122 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif}h1,h2,h3{font-family:inherit}
+.carousel{position:relative}.carousel-item{display:none}.carousel-item.active{display:block}
+.carousel-control-prev,.carousel-control-next{display:none}
+.carousel-indicators{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.carousel-indicators button{width:64px;height:40px;border:0;background-size:cover;background-position:center;padding:0}
+.s_carousel .carousel-indicators button{width:10px;height:10px;border-radius:50%;background:#fff}
+.carousel-item.oe_img_bg{background-size:cover;background-position:center;position:relative}
+.o_we_bg_filter{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.carousel-item .container{position:relative;max-width:1120px;margin:auto;padding:0 16px}
+.pt96{padding-top:96px}.pb96{padding-bottom:96px}.pt24{padding-top:24px}.pb24{padding-bottom:24px}.pb0{padding-bottom:0}.pt0{padding-top:0}.pt16{padding-top:16px}.pb16{padding-bottom:16px}
+.btn{display:inline-flex;padding:0 22px;text-decoration:none;background:#1d4ed8;color:#fff}
+.o_container_small{max-width:1120px;margin:auto}.img-fluid{max-width:100%}.d-block{display:block}.mx-auto{margin:auto}.rounded{border-radius:12px}
+.cc-car3 .carousel-indicators .cc-x{}.s_carousel .carousel-indicators button{background:#fff8}.s_carousel .carousel-indicators button.active{background:#fff}
+.cc-car2 .carousel-indicators{position:absolute;bottom:12px;left:0;right:0;margin:0}</style><div id="wrap">
+<section class="ccb-hero o_colored_level pb0 pt0" data-name="CabinCast hero">
+<style>
+/* DESIGN B "Marquee": cinema lobby. Near-black, warm amber, centred headline, one big ticket-style action stack. */
+#wrap { background: #0c0a09; }
+.ccb-hero { color: #fff; padding: 64px 16px 72px; text-align: center;
+  background: radial-gradient(ellipse at 50% 0%, rgba(245,184,61,.22), transparent 60%),
+  linear-gradient(180deg, rgba(12,10,9,.80), #0c0a09 95%),
+  url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%22900%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2316507a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23071326%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22300%22%20r%3D%22120%22%20fill%3D%22%23ffffff22%22%2F%3E%3Cpath%20d%3D%22M0%20700%20Q400%20600%20800%20700%20T1600%20680%20V900%20H0Z%22%20fill%3D%22%2300000044%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22860%22%20font-size%3D%2240%22%20fill%3D%22%23ffffff88%22%20font-family%3D%22sans-serif%22%3Eship%20photo%3C%2Ftext%3E%3C%2Fsvg%3E") center / cover no-repeat; }
+.ccb-inner { max-width: 760px; margin: 0 auto; }
+.ccb-hero .ccb-kicker { color: #f5b83d; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: .8125rem; margin: 0 0 16px; }
+.ccb-hero h1 { color: #fff !important; font-weight: 800; letter-spacing: -0.03em; line-height: 1.04; font-size: clamp(2.25rem, 7vw, 4.5rem); margin: 0 0 16px; }
+.ccb-hero p.ccb-lead { color: #e7ded2; font-size: 1.2rem; line-height: 1.55; margin: 0 auto 32px; max-width: 520px; }
+.ccb-actions { display: flex; flex-direction: column; gap: 12px; max-width: 460px; margin: 0 auto; }
+.ccb-hero a.ccb-ticket { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; box-sizing: border-box; padding: 14px 22px; border-radius: 14px; background: #f5b83d; color: #1a1200; text-decoration: none; text-align: left; position: relative; transition: transform .15s, background .15s; }
+.ccb-hero a.ccb-ticket:hover { background: #ffc85c; transform: translateY(-2px); color: #1a1200; }
+.ccb-hero a.ccb-ticket strong { display: block; font-size: 1.3rem; }
+.ccb-hero a.ccb-ticket small { display: block; font-size: .875rem; color: #3d2c00; }
+.ccb-hero a.ccb-ticket .ccb-arrow { font-size: 1.6rem; font-weight: 700; }
+.ccb-hero a.ccb-line { display: flex; align-items: center; justify-content: center; min-height: 56px; box-sizing: border-box; border: 2px solid rgba(255,255,255,.55); border-radius: 14px; color: #fff; font-weight: 600; font-size: 1.05rem; text-decoration: none; }
+.ccb-hero a.ccb-line:hover { background: rgba(255,255,255,.1); color: #fff; }
+.ccb-hero a.ccb-text { color: #f5b83d; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; display: inline-block; }
+.ccb-hero p.ccb-terms { margin: 20px 0 0; font-size: .8125rem; color: #bfb5a8; }
+.ccb-hero p.ccb-terms a { color: #f5b83d; text-decoration: underline; }
+.ccb-hero a:focus-visible, .ccb-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.ccb-how { padding: 56px 16px; background: #0c0a09; color: #fff; }
+.ccb-how .ccb-wide { max-width: 1120px; margin: 0 auto; }
+.ccb-how h2 { color: #fff; font-size: 2rem; margin: 0 0 24px; text-align: center; }
+.ccb-steps { display: flex; flex-wrap: wrap; gap: 16px; }
+.ccb-stub { flex: 1 1 260px; border: 2px dashed #5a4a2c; border-radius: 16px; padding: 24px; text-align: left; background: #17130f; }
+.ccb-stub .ccb-n { color: #f5b83d; font-weight: 800; font-size: 2.5rem; line-height: 1; margin-bottom: 8px; display: block; }
+.ccb-stub h3 { color: #fff; font-size: 1.15rem; margin: 0 0 6px; }
+.ccb-stub p { color: #d9cfc2; margin: 0; line-height: 1.55; }
+.ccb-ads { padding: 56px 16px; background: #17130f; text-align: center; }
+.ccb-ads h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 10px; }
+.ccb-ads p { color: #e7ded2; font-size: 1.1rem; margin: 0 auto 22px; max-width: 520px; }
+.ccb-cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: #f5b83d; color: #1a1200; font-weight: 700; text-decoration: none; }
+.ccb-cta:hover { background: #ffc85c; color: #1a1200; }
+</style>
+<div class="ccb-inner">
+<p class="ccb-kicker">Onboard entertainment</p>
+<h1>Your own cinema, mid-crossing.</h1>
+<p class="ccb-lead">Pick a voucher, enter your code, press play. Everything streams from the server onboard.</p>
+<div class="ccb-actions">
+<a class="ccb-ticket" href="/pos-self/7?access_token=b3aee38003d340e0"><span><strong>Buy a voucher</strong><small>Packages and prices</small></span><span class="ccb-arrow">→</span></a>
+<a class="ccb-line" href="/voucher-login">Connect with voucher code</a>
+<a class="ccb-text" href="/survey/start/a589a24e-e41e-4640-af39-1f5783ea1e98">Or try a free pass: answer a short survey</a>
+<a class="ccb-text" href="https://movie.cabincast.com">Already connected? Watch now</a>
+</div>
+<p class="ccb-terms">By connecting you agree to our <a href="/privacy-policy">Terms of service</a>.</p>
+</div>
+</section>
+
+<section class="s_carousel_wrapper cc-car2" data-snippet="s_carousel" data-name="Carousel">
+<style>
+.cc-car2 .carousel-item { min-height: 420px; }
+.cc-car2 .carousel-content { text-align: left; }
+.cc-car2 h2 { font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.8rem, 5vw, 3rem); color: #fff; }
+.cc-car2 p.lead { color: #e6eef9; max-width: 460px; }
+.cc-car2 .btn { min-height: 48px; display: inline-flex; align-items: center; border-radius: 12px; font-weight: 600; }
+</style>
+<div id="carousel_cc2" class="s_carousel s_carousel_default carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+<div class="carousel-inner">
+<div class="carousel-item active oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%22900%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23e0703a%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233a1d5c%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22300%22%20r%3D%22120%22%20fill%3D%22%23ffffff22%22%2F%3E%3Cpath%20d%3D%22M0%20700%20Q400%20600%20800%20700%20T1600%20680%20V900%20H0Z%22%20fill%3D%22%2300000044%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22860%22%20font-size%3D%2240%22%20fill%3D%22%23ffffff88%22%20font-family%3D%22sans-serif%22%3Estand-in%20photo%3C%2Ftext%3E%3C%2Fsvg%3E');" data-name="Slide">
+<div class="o_we_bg_filter bg-black-50"></div>
+<div class="container oe_unremovable"><div class="row"><div class="carousel-content col-lg-7 pb16 pt16 o_colored_level">
+<h2>New this week</h2><p class="lead">Fresh titles added to the onboard server.</p>
+<p><a class="btn btn-primary" href="/catalog">Browse the catalog</a></p>
+</div></div></div>
+</div>
+<div class="carousel-item oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%22900%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a9d8f%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2312304a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22300%22%20r%3D%22120%22%20fill%3D%22%23ffffff22%22%2F%3E%3Cpath%20d%3D%22M0%20700%20Q400%20600%20800%20700%20T1600%20680%20V900%20H0Z%22%20fill%3D%22%2300000044%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22860%22%20font-size%3D%2240%22%20fill%3D%22%23ffffff88%22%20font-family%3D%22sans-serif%22%3Estand-in%20photo%3C%2Ftext%3E%3C%2Fsvg%3E');" data-name="Slide">
+<div class="o_we_bg_filter bg-black-50"></div>
+<div class="container oe_unremovable"><div class="row"><div class="carousel-content col-lg-7 pb16 pt16 o_colored_level">
+<h2>Family favourites</h2><p class="lead">Something for every age, all crossing long.</p>
+<p><a class="btn btn-primary" href="/catalog">See what is playing</a></p>
+</div></div></div>
+</div>
+<div class="carousel-item oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221600%22%20height%3D%22900%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23c9a227%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234a1c2e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221600%22%20height%3D%22900%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%221180%22%20cy%3D%22300%22%20r%3D%22120%22%20fill%3D%22%23ffffff22%22%2F%3E%3Cpath%20d%3D%22M0%20700%20Q400%20600%20800%20700%20T1600%20680%20V900%20H0Z%22%20fill%3D%22%2300000044%22%2F%3E%3Ctext%20x%3D%2260%22%20y%3D%22860%22%20font-size%3D%2240%22%20fill%3D%22%23ffffff88%22%20font-family%3D%22sans-serif%22%3Estand-in%20photo%3C%2Ftext%3E%3C%2Fsvg%3E');" data-name="Slide">
+<div class="o_we_bg_filter bg-black-50"></div>
+<div class="container oe_unremovable"><div class="row"><div class="carousel-content col-lg-7 pb16 pt16 o_colored_level">
+<h2>No signal needed</h2><p class="lead">Everything streams from the server on this boat.</p>
+<p><a class="btn btn-primary" href="/voucher-login">Connect with a voucher</a></p>
+</div></div></div>
+</div>
+</div>
+<button class="carousel-control-prev o_not_editable" data-bs-slide="prev" data-bs-target="#carousel_cc2" role="button" aria-label="Previous" title="Previous"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
+<button class="carousel-control-next o_not_editable" data-bs-slide="next" data-bs-target="#carousel_cc2" role="button" aria-label="Next" title="Next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span></button>
+<div class="carousel-indicators">
+<button type="button" data-bs-target="#carousel_cc2" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+<button type="button" data-bs-target="#carousel_cc2" data-bs-slide-to="1" aria-label="Slide 2"></button>
+<button type="button" data-bs-target="#carousel_cc2" data-bs-slide-to="2" aria-label="Slide 3"></button>
+</div>
+</div>
+</section>
+
+<section class="ccb-how" data-name="How it works">
+<div class="ccb-wide"><h2>Three steps to the show</h2>
+<div class="ccb-steps">
+<div class="ccb-stub"><span class="ccb-n">1</span><h3>Choose a voucher</h3><p>Buy a package that fits your trip, or take the free pass.</p></div>
+<div class="ccb-stub"><span class="ccb-n">2</span><h3>Enter your code</h3><p>Type it in on the connect page to join the onboard server.</p></div>
+<div class="ccb-stub"><span class="ccb-n">3</span><h3>Press play</h3><p>Open the movie catalog and pick something to watch.</p></div>
+</div></div>
+</section>
+<section class="ccb-ads" data-name="Advertise with us">
+<h2>Advertise with us</h2><p>Reach passengers while they are settled in and watching.</p>
+<a class="ccb-cta" href="/contactus">Get in touch</a>
+</section>
+
+</div>

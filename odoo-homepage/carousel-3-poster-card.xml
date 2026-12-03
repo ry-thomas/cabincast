@@ -10,6 +10,7 @@
 .cc-car3 .cc-txt p { color: #c5d3e8; margin: 0 0 8px; line-height: 1.55; }
 .cc-car3 .cc-txt .btn { align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; border-radius: 12px; font-weight: 600; }
 .cc-car3 .carousel-indicators { position: static; margin: 16px 0 0; }
+.cc-car3 .carousel-indicators button { background-color: #1d4ed8; }
 .cc-car3 .carousel-control-prev, .cc-car3 .carousel-control-next { width: 48px; }
 </style>
 <div id="carousel_cc3" class="s_carousel s_carousel_default carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
