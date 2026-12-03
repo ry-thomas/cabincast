@@ -1,0 +1,56 @@
+<t name="Homepage" t-name="website.homepage">
+    <t t-call="website.layout">
+        <t t-set="pageName" t-value="'homepage'"/>
+        <div id="wrap" class="oe_structure oe_empty cc-dark">
+<section class="cc-hero o_colored_level pt16 pb24" data-name="CabinCast hero">
+<div class="cc-inner">
+<div class="cc-copy">
+<span class="cc-pill">Onboard entertainment</span>
+<h1 class="cc-title">Watch movies and shows on your crossing.</h1>
+<p class="cc-lead">Pick a voucher, enter your code, and press play. Everything streams from the server onboard.</p>
+<div class="cc-links">
+<a class="cc-ghost" href="https://movie.cabincast.com">Already connected? Watch now →</a>
+<a class="cc-ghost" href="/catalog">Browse the movie catalog</a>
+</div>
+</div>
+<div class="cc-card">
+<h2>Get started</h2>
+<a class="cc-buy" href="/pos-self/7?access_token=b3aee38003d340e0"><strong>Buy a voucher</strong><small>Packages and prices</small></a>
+<div class="cc-or">or use a code you already have</div>
+<a class="cc-code" href="/voucher-login">Connect with voucher code</a>
+<a class="cc-free" href="/survey/start/a589a24e-e41e-4640-af39-1f5783ea1e98">Try a free pass<small>Answer a short survey to get started</small></a>
+<p class="cc-terms">By connecting you agree to our <a href="/privacy-policy">Terms of service</a>.</p>
+</div>
+</div>
+</section>
+
+<section class="cc-shelf pt24 pb24 o_colored_level" data-name="Poster shelf">
+<div class="cc-shelf-wrap">
+<h2>Now showing</h2>
+<div class="cc-row">
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_08" alt="Action" loading="lazy" data-mimetype="image/jpeg"/><h2>Action</h2></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_03" alt="Family" loading="lazy" data-mimetype="image/jpeg"/><h2>Family</h2></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_02" alt="Drama" loading="lazy" data-mimetype="image/jpeg"/><h2>Drama</h2></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_01" alt="Romance" loading="lazy" data-mimetype="image/jpeg"/><h2>Romance</h2></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_04" alt="Thrillers" loading="lazy" data-mimetype="image/jpeg"/><h2>Thrillers</h2></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_05" alt="Adventure" loading="lazy" data-mimetype="image/jpeg" data-original-id="488" data-original-src="/website/static/src/img/library/library_image_05.jpg" data-mimetype-before-conversion="image/jpeg"/><h2>Adventure</h2></a>
+</div>
+</div>
+</section>
+
+<section class="cc-how" data-name="How it works">
+<div class="cc-inner"><h2>How it works</h2>
+<div class="cc-steps">
+<div class="cc-step"><span class="cc-num">1</span><h3>Choose a voucher</h3><p>Buy a package that fits your trip, or take the free pass.</p></div>
+<div class="cc-step"><span class="cc-num">2</span><h3>Enter your code</h3><p>Type it in on the connect page to join the onboard server.</p></div>
+<div class="cc-step"><span class="cc-num">3</span><h3>Press play</h3><p>Open the movie catalog and pick something to watch.</p></div>
+</div></div>
+</section>
+<section class="cc-ads" data-name="Advertise with us">
+<div class="cc-inner"><div><h2>Advertise with us</h2><p>Reach passengers while they are settled in and watching.</p></div>
+<a class="cc-cta" href="/contactus">Get in touch</a></div>
+</section>
+
+</div>
+    </t>
+</t>

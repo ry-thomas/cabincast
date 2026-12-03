@@ -1,0 +1,98 @@
+// ============================================================================
+// CabinCast homepage styles, design "Night Crossing"
+// Paste into the site SCSS section (user_custom_rules). Every rule is scoped
+// to a .cc-* class, or to #wrap.cc-dark, so other pages on the site are not
+// affected. The page template must have class "cc-dark" on <div id="wrap">.
+// ============================================================================
+
+// ---- Colours: change them here and every section follows ------------------
+$cc-navy-deep:   #081426;   // page background, advertise strip
+$cc-navy:        #0f2036;   // "How it works" strip
+$cc-navy-card:   #14294a;   // step cards
+$cc-navy-line:   #243d63;   // step card border
+$cc-ink:         #0b1b33;   // dark text on white
+$cc-ink-soft:    #4a5a75;   // secondary text on white
+$cc-text-soft:   #d3dff0;   // secondary text on dark
+$cc-text-softer: #c5d3e8;
+$cc-amber:       #f5b83d;   // main button
+$cc-amber-hover: #ffc85c;
+$cc-amber-ink:   #1a1200;
+$cc-blue:        #1d4ed8;   // connect / numbers
+$cc-blue-hover:  #1a3fae;
+$cc-sky:         #9fd8ff;   // pill
+$cc-focus:       #ffd27a;
+$cc-max:         1120px;
+
+#wrap.cc-dark { background: $cc-navy-deep; }
+
+// ---- Shared layout --------------------------------------------------------
+.cc-inner { max-width: $cc-max; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+
+// ---- Hero -----------------------------------------------------------------
+.cc-hero {
+  position: relative; color: #fff; padding: 48px 16px 64px;
+  background:
+    linear-gradient(160deg, rgba(11,27,51,.93) 0%, rgba(16,48,90,.86) 60%, rgba(14,74,107,.80) 100%),
+    url("/web/image/1051-500338d3/ChatGPT%20Image%20Dec%2016%2C%202025%2C%2006_51_10%20AM.webp") center / cover no-repeat;
+}
+.cc-copy { flex: 1 1 420px; min-width: 0; text-align: left; }
+.cc-pill { display: inline-block; font-size: 14px; font-weight: 600; color: $cc-sky; border: 1px solid rgba(159,216,255,.45); padding: 6px 14px; border-radius: 999px; }
+.cc-hero h1.cc-title { color: #fff !important; text-align: left; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; font-size: clamp(2rem, 5vw, 3.5rem); margin: 20px 0 16px; max-width: 560px; }
+.cc-hero p.cc-lead { color: $cc-text-soft; font-size: 1.15rem; line-height: 1.55; margin: 0 0 28px; max-width: 480px; }
+.cc-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.cc-hero a.cc-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid rgba(255,255,255,.6); border-radius: 12px; color: #fff; font-weight: 600; text-decoration: none; }
+.cc-hero a.cc-ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+.cc-hero a:focus-visible { outline: 3px solid $cc-focus; outline-offset: 2px; }
+
+// ---- Action card ----------------------------------------------------------
+.cc-card { flex: 0 1 440px; width: 100%; max-width: 440px; box-sizing: border-box; background: #fff; color: $cc-ink; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35); text-align: left; }
+.cc-card h2 { margin: 0; font-size: 1.5rem; color: $cc-ink; }
+.cc-card a { text-decoration: none; }
+.cc-card a.cc-buy { display: block; min-height: 68px; box-sizing: border-box; padding: 14px 20px; border-radius: 14px; background: $cc-amber; color: $cc-amber-ink; transition: transform .15s, background .15s; }
+.cc-card a.cc-buy:hover { background: $cc-amber-hover; transform: translateY(-2px); color: $cc-amber-ink; }
+.cc-card a.cc-buy strong { display: block; font-size: 1.2rem; }
+.cc-card a.cc-buy small { display: block; font-size: .875rem; color: #3d2c00; }
+.cc-or { display: flex; align-items: center; gap: 12px; color: $cc-ink-soft; font-size: .875rem; }
+.cc-or::before, .cc-or::after { content: ""; flex: 1; height: 1px; background: #d5ddeb; }
+.cc-card a.cc-code { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; background: $cc-blue; color: #fff; font-weight: 600; font-size: 1.05rem; transition: background .15s; }
+.cc-card a.cc-code:hover { background: $cc-blue-hover; color: #fff; }
+.cc-card a.cc-free { display: block; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border: 2px solid #d5ddeb; border-radius: 12px; color: $cc-blue; font-weight: 600; transition: background .15s; }
+.cc-card a.cc-free:hover { background: #eef3fc; }
+.cc-card a.cc-free small { display: block; font-weight: 400; font-size: .875rem; color: $cc-ink-soft; }
+.cc-card p.cc-terms { margin: 0; font-size: .8125rem; color: $cc-ink-soft; line-height: 1.5; }
+.cc-card p.cc-terms a { color: $cc-blue; text-decoration: underline; }
+
+// ---- Poster shelf ("Now showing") ----------------------------------------
+$shelf-text: #fff;
+.cc-shelf .cc-shelf-wrap { max-width: $cc-max; margin: 0 auto; padding: 0 16px; }
+.cc-shelf h2 { color: $shelf-text; font-size: 1.75rem; margin: 0 0 16px; text-align: left; }
+.cc-shelf .cc-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 4px 0 16px; scrollbar-width: thin; scrollbar-color: $cc-amber transparent; }
+// Poster width: about 2.5 posters on phones, 4.5 on tablets, 5.5 on desktop (the half poster hints that it scrolls)
+.cc-shelf .cc-poster { flex: 0 0 calc((100% - 24px) / 2.5); scroll-snap-align: start; text-decoration: none; min-width: 0; }
+@media (min-width: 768px)  { .cc-shelf .cc-poster { flex-basis: calc((100% - 56px) / 4.5); } }
+@media (min-width: 1100px) { .cc-shelf .cc-poster { flex-basis: calc((100% - 72px) / 5.5); } }
+.cc-shelf .cc-poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; display: block; transition: transform .2s; }
+.cc-shelf .cc-poster:hover img { transform: translateY(-4px); }
+// Caption under each poster (a heading in the page): always white and centred
+.cc-shelf .cc-poster h2,
+.cc-shelf .cc-poster h3,
+.cc-shelf .cc-poster p { color: $shelf-text !important; font-size: 1.05rem; font-weight: 600; margin: 10px 0 0; text-align: center; }
+.cc-shelf a:focus-visible { outline: 3px solid $cc-amber; outline-offset: 3px; border-radius: 12px; }
+
+// ---- How it works ---------------------------------------------------------
+.cc-how { background: $cc-navy; color: #fff; padding: 48px 16px; }
+.cc-how .cc-inner { display: block; }
+.cc-how h2 { font-size: 2rem; margin: 0 0 24px; color: #fff; text-align: left; }
+.cc-steps { display: flex; flex-wrap: wrap; gap: 20px; }
+.cc-step { flex: 1 1 260px; background: $cc-navy-card; border: 1px solid $cc-navy-line; border-radius: 16px; padding: 24px; text-align: left; }
+.cc-step span.cc-num { width: 40px; height: 40px; border-radius: 50%; background: $cc-blue; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.cc-step h3 { margin: 0 0 6px; font-size: 1.15rem; color: #fff; }
+.cc-step p { margin: 0; color: $cc-text-softer; line-height: 1.55; }
+
+// ---- Advertise with us ----------------------------------------------------
+.cc-ads { background: $cc-navy-deep; color: #fff; padding: 56px 16px; }
+.cc-ads .cc-inner { justify-content: space-between; }
+.cc-ads h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.75rem); margin: 0 0 12px; text-align: left; }
+.cc-ads p { color: $cc-text-soft; font-size: 1.1rem; line-height: 1.55; margin: 0; max-width: 560px; }
+.cc-ads a.cc-cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: $cc-amber; color: $cc-amber-ink; font-weight: 700; text-decoration: none; }
+.cc-ads a.cc-cta:hover { background: $cc-amber-hover; color: $cc-amber-ink; }
