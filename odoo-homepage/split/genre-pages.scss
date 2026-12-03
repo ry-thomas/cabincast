@@ -1,0 +1,52 @@
+// ============================================================================
+// Catalog and genre pages (Action, Drama, ...). Paste BELOW the homepage SCSS:
+// it uses the colour variables defined at the top of that block.
+// The page template needs class "cc-dark" on <div id="wrap">.
+// ============================================================================
+
+// ---- Header ---------------------------------------------------------------
+.cc-cat-hero {
+  color: #fff; padding: 48px 16px 40px; text-align: left;
+  background:
+    linear-gradient(160deg, rgba(11,27,51,.93) 0%, rgba(16,48,90,.86) 60%, rgba(14,74,107,.80) 100%),
+    url("/web/image/1051-500338d3/ChatGPT%20Image%20Dec%2016%2C%202025%2C%2006_51_10%20AM.webp") center / cover no-repeat;
+}
+.cc-cat-inner { max-width: $cc-max; margin: 0 auto; }
+.cc-cat-pill { display: inline-block; font-size: 14px; font-weight: 600; color: $cc-sky; border: 1px solid rgba(159,216,255,.45); padding: 6px 14px; border-radius: 999px; }
+.cc-cat-hero h1 { color: #fff !important; text-align: left; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; font-size: clamp(2rem, 5vw, 3.25rem); margin: 18px 0 12px; }
+.cc-cat-hero p.cc-cat-lead { color: $cc-text-soft; font-size: 1.15rem; line-height: 1.55; margin: 0 0 24px; max-width: 540px; }
+
+// Genre buttons: All movies / Action / Drama (the current one gets class cc-on)
+.cc-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.cc-cat-hero a.cc-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 2px solid rgba(255,255,255,.5); border-radius: 999px; color: #fff; font-weight: 600; text-decoration: none; transition: background .15s; }
+.cc-cat-hero a.cc-chip:hover { background: rgba(255,255,255,.12); color: #fff; }
+.cc-cat-hero a.cc-chip.cc-on { background: $cc-amber; border-color: $cc-amber; color: $cc-amber-ink; }
+.cc-cat-hero a:focus-visible,
+.cc-cat-cta a:focus-visible,
+.cc-cat-grid a:focus-visible { outline: 3px solid $cc-focus; outline-offset: 3px; }
+
+// ---- Poster grid ----------------------------------------------------------
+.cc-cat-grid-sec { background: $cc-navy-deep; padding: 40px 16px 48px; }
+.cc-cat-grid-sec h2 { max-width: $cc-max; margin: 0 auto 20px; color: #fff; font-size: 1.75rem; text-align: left; }
+.cc-cat-grid { max-width: $cc-max; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+@media (min-width: 640px) { .cc-cat-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 992px) { .cc-cat-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+.cc-cat-grid .cc-movie { display: block; text-decoration: none; min-width: 0; }
+.cc-cat-grid .cc-movie img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 14px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: transform .2s; }
+.cc-cat-grid .cc-movie:hover img { transform: translateY(-4px); }
+// Optional caption under a poster (add a heading or paragraph inside the poster link)
+.cc-cat-grid .cc-movie h2,
+.cc-cat-grid .cc-movie h3,
+.cc-cat-grid .cc-movie p { color: #fff !important; font-size: 1.05rem; font-weight: 600; margin: 10px 0 0; text-align: center; }
+
+// ---- "Ready to watch?" strip ---------------------------------------------
+.cc-cat-cta { background: $cc-navy; color: #fff; padding: 48px 16px; }
+.cc-cat-cta .cc-cat-inner { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+.cc-cat-cta h2 { color: #fff; font-size: clamp(1.6rem, 4vw, 2.25rem); margin: 0 0 8px; text-align: left; }
+.cc-cat-cta p { color: $cc-text-softer; font-size: 1.05rem; margin: 0; max-width: 520px; }
+.cc-cat-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.cc-cat-cta .cc-cat-links a { display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 14px; font-weight: 700; text-decoration: none; }
+.cc-cat-cta a.cc-b1 { background: $cc-amber; color: $cc-amber-ink; }
+.cc-cat-cta a.cc-b1:hover { background: $cc-amber-hover; color: $cc-amber-ink; }
+.cc-cat-cta a.cc-b2 { background: $cc-blue; color: #fff; }
+.cc-cat-cta a.cc-b2:hover { background: $cc-blue-hover; color: #fff; }
