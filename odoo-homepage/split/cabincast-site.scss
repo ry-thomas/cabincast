@@ -244,17 +244,19 @@ $cc-login-photo: url("/web/image/1052-bb044ccd/ChatGPT%20Image%20Dec%2016%2C%202
 .cc-legal .o_we_shape { display: none !important; }
 .cc-legal .s_table_of_content .container { max-width: $cc-max; }
 
-// Left menu (jumps between Privacy Policy and Terms)
+// Left menu (jumps between Privacy Policy and Terms). Odoo colours these links dark, so !important is needed
 .cc-legal .s_table_of_content_navbar_wrap,
 .cc-legal .s_table_of_content_navbar_wrap.o_cc,
 .cc-legal .s_table_of_content_navbar_wrap.o_cc1 { background: transparent !important; }
-.cc-legal .s_table_of_content_navbar .table_of_content_link {
-  background: transparent; color: $cc-text-soft; font-weight: 600; border-radius: 0 !important;
-  border: 0; border-left: 3px solid transparent; transition: background .15s, color .15s;
+.cc-legal .s_table_of_content_navbar a.table_of_content_link,
+.cc-legal .s_table_of_content_navbar a.table_of_content_link.list-group-item,
+.cc-legal .s_table_of_content_navbar a.table_of_content_link.list-group-item-action {
+  background: transparent !important; color: #fff !important; font-weight: 600; border-radius: 0 !important;
+  border: 0 !important; border-left: 3px solid transparent !important; transition: background .15s;
 }
-.cc-legal .s_table_of_content_navbar .table_of_content_link:hover { background: rgba(255,255,255,.08); color: #fff; }
-.cc-legal .s_table_of_content_navbar .table_of_content_link.active { background: rgba(255,255,255,.12); color: #fff; border-left-color: $cc-amber; }
-.cc-legal .s_table_of_content_navbar .table_of_content_link:focus-visible { outline: 3px solid $cc-focus; outline-offset: -3px; }
+.cc-legal .s_table_of_content_navbar a.table_of_content_link:hover { background: rgba(255,255,255,.10) !important; color: #fff !important; }
+.cc-legal .s_table_of_content_navbar a.table_of_content_link.active { background: rgba(255,255,255,.14) !important; color: #fff !important; border-left-color: $cc-amber !important; }
+.cc-legal .s_table_of_content_navbar a.table_of_content_link:focus-visible { outline: 3px solid $cc-focus; outline-offset: -3px; }
 
 // Reading card: white, dark text, easy to read for long legal text
 .cc-legal .s_table_of_content_main {
