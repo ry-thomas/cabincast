@@ -1,0 +1,30 @@
+<!-- CAROUSEL 4 "Poster shelf": a row of movie posters, several visible at once (about 5 on desktop, 2 to 3 on phones). Swipe or scroll sideways, no script needed. In the editor: click a picture to replace it, click the title or genre line to retype it, duplicate a poster to add more, and set each poster's link to the movie page. Use portrait (2:3) pictures. -->
+<section class="cc-shelf pt24 pb24 o_colored_level" data-snippet="s_cc_poster_shelf" data-name="Poster shelf">
+<style>
+.cc-shelf { --cc-shelf-text: #fff; --cc-shelf-sub: #c5d3e8; }
+.cc-shelf .cc-shelf-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.cc-shelf h2 { color: var(--cc-shelf-text); font-size: 1.75rem; margin: 0 0 16px; text-align: left; }
+.cc-shelf .cc-row { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; -webkit-overflow-scrolling: touch; padding: 4px 0 16px; scrollbar-width: thin; scrollbar-color: #f5b83d transparent; }
+.cc-shelf .cc-poster { flex: 0 0 calc((100% - 16px * 1.5) / 2.5); scroll-snap-align: start; text-decoration: none; text-align: left; min-width: 0; }
+@media (min-width: 768px) { .cc-shelf .cc-poster { flex-basis: calc((100% - 16px * 3.5) / 4.5); } }
+@media (min-width: 1100px) { .cc-shelf .cc-poster { flex-basis: calc((100% - 16px * 4.5) / 5.5); } }
+.cc-shelf .cc-poster img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; display: block; transition: transform .2s; }
+.cc-shelf .cc-poster:hover img { transform: translateY(-4px); }
+.cc-shelf .cc-poster h3 { color: var(--cc-shelf-text); font-size: 1rem; margin: 10px 0 2px; }
+.cc-shelf .cc-poster p { color: var(--cc-shelf-sub); font-size: .875rem; margin: 0; }
+.cc-shelf a:focus-visible { outline: 3px solid #f5b83d; outline-offset: 3px; border-radius: 12px; }
+/* On a light page (design C) set: --cc-shelf-text: #0b1b33; --cc-shelf-sub: #4a5a75; */
+</style>
+<div class="cc-shelf-wrap">
+<h2>Now showing</h2>
+<div class="cc-row">
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_08" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Action · 2h 05m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_03" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Comedy · 1h 38m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_02" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Family · 1h 30m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_01" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Drama · 1h 52m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_04" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Thriller · 1h 47m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_05" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Animation · 1h 25m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_06" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Adventure · 2h 10m</p></a>
+</div>
+</div>
+</section>

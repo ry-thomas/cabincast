@@ -6,7 +6,7 @@ def wrap(body):
             '        <div id="wrap" class="oe_structure oe_empty">\n' + body +
             '\n</div>\n    </t>\n</t>\n')
 names = {"a": "night-crossing", "b": "marquee", "c": "daylight-deck"}
-cars = {"1": "filmstrip", "2": "billboard", "3": "poster-card"}
+cars = {"1": "filmstrip", "2": "billboard", "3": "poster-card", "4": "poster-shelf"}
 pair = {"a": "1", "b": "2", "c": "3"}
 for k, n in names.items():
     body = (parts / f"body-{k}.xml").read_text().replace("<!--CAROUSEL-->", (parts / f"car{pair[k]}.xml").read_text())
