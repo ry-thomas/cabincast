@@ -1,0 +1,15 @@
+<!-- POSTER SHELF (HTML only). All styling is in the site SCSS ("Poster shelf" section). In the editor: click a picture to replace it, click the title or genre line to retype it, duplicate a poster to add more, set each poster's link. Use portrait (2:3) pictures. The page's <div id="wrap"> needs the class "cc-dark" for the dark background. -->
+<section class="cc-shelf pt24 pb24 o_colored_level" data-name="Poster shelf">
+<div class="cc-shelf-wrap">
+<h2>Now showing</h2>
+<div class="cc-row">
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_08" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Action · 2h 05m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_03" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Comedy · 1h 38m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_02" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Family · 1h 30m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_01" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Drama · 1h 52m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_04" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Thriller · 1h 47m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_05" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Animation · 1h 25m</p></a>
+<a class="cc-poster" href="/catalog"><img class="img img-fluid" src="/web/image/website.library_image_06" alt="Movie title" loading="lazy" data-mimetype="image/jpeg"/><h3>Movie title</h3><p>Adventure · 2h 10m</p></a>
+</div>
+</div>
+</section>
