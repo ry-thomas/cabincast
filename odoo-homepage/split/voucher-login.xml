@@ -242,6 +242,8 @@
 
   el("ccFree").addEventListener("click", function (ev) {
     if (inEditor()) { return; }
+    /* The terms box must be ticked before the pass is used, whether this button logs in directly or opens another page */
+    if (!el("ccTerms").checked) { ev.preventDefault(); showErr("Please accept the Terms and Privacy Policy."); return; }
     if (this.getAttribute("href") !== "#free-pass") { return; }   /* link was changed: just follow it */
     ev.preventDefault();
     send(CC.FREE_VOUCHER, true);
