@@ -73,27 +73,18 @@ body .welcome-content p {
     border-radius: 14px;
     text-align: left;
 }
-/* Keep the URL on ONE line on narrow phones (the script at the bottom shrinks it further if needed).
-   To make the text bigger or smaller overall, change the numbers in clamp(). */
 .url-text {
     flex: 1;
     min-width: 0;
     text-align: center;
-    font-size: clamp(0.8em, 5vw, 1.1em);
+    font-size: 1.1em;
     font-weight: bold;
     color: #1d4ed8;
-    white-space: nowrap;
-    overflow: hidden;
+    word-break: break-all;
     -webkit-user-select: all;
     user-select: all;
 }
 .url-spacer { width: 44px; flex: none; }
-/* Very narrow phones: tighten the box so the URL gets more room */
-@media (max-width: 360px) {
-    .url-box { padding: 10px 8px; gap: 4px; }
-    .url-spacer { width: 36px; }
-    .copy-btn svg { width: 20px; height: 20px; }
-}
 
 /* Copy button: amber, same as the main buttons on the website */
 .copy-btn {
@@ -155,7 +146,7 @@ body .welcome-content p {
 
             <div class="url-box">
                 <span class="url-spacer" aria-hidden="true"></span>
-                <span class="url-text" id="urlText">https://cabincast.com</span>
+                <span class="url-text" id="urlText"></span>
                 <button type="button" class="copy-btn" id="copyBtn" aria-label="Copy URL">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
                         <rect x="9" y="9" width="12" height="12" rx="2"/>
@@ -171,16 +162,18 @@ body .welcome-content p {
 </main>
 
 <script>
+var CC_SITE = "http://LAPTOP-IP:8089"; /* <-- put your laptop IP here */
 /* Printed QR vouchers: forward the code to the Odoo login page. */
 (function () {
     var m = (document.body.dataset.redirurl || "").match(/voucher=([A-Za-z0-9_-]{1,64})/);
     if (!m) { var q = new URLSearchParams(window.location.search).get('voucher'); if (q && /^[A-Za-z0-9_-]{1,64}$/.test(q)) m = [0, q]; }
-    if (m) window.location.replace("https://cabincast.com/voucher-login?voucher=" + encodeURIComponent(m[1]));
+    if (m) window.location.replace("" + CC_SITE + "/voucher-login.html?voucher=" + encodeURIComponent(m[1]));
 })();
 </script>
 <script>
 (function () {
     var url = "https://cabincast.com";
+    document.getElementById('urlText').textContent = url;
     var status = document.getElementById('copyStatus');
 
     function done(ok) {
@@ -216,28 +209,6 @@ body .welcome-content p {
     });
 })();
 </script>
-<!-- - - - - CHANGED: shrink the URL text until it fits on one line - - - - -
-     Runs on load, on rotate and on resize. Starts from the CSS size and
-     reduces it 0.5px at a time (never below 10px) until nothing is cut off. - - - - -->
-<script>
-(function () {
-    var el = document.getElementById('urlText');
-    function fit() {
-        el.style.fontSize = '';                       /* back to the CSS size */
-        var size = parseFloat(window.getComputedStyle(el).fontSize);
-        while (el.scrollWidth > el.clientWidth && size > 10) {
-            size -= 0.5;
-            el.style.fontSize = size + 'px';
-        }
-    }
-    fit();
-    window.addEventListener('load', fit);
-    window.addEventListener('resize', fit);
-    window.addEventListener('orientationchange', fit);
-})();
-</script>
-<!-- - - - - END CHANGED - - - - -->
-
 
 </body>
 </html>
