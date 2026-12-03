@@ -1,0 +1,38 @@
+<!-- CAROUSEL 3 "Poster card": Odoo Carousel snippet. Each slide is a rounded card, picture on one side, text and button on the other. Stacks on phones. -->
+<section class="s_carousel_wrapper cc-car3 pt24 pb24" data-snippet="s_carousel" data-name="Carousel">
+<style>
+.cc-car3 .carousel { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.cc-car3 .carousel-item { background: #14294a; border: 1px solid #243d63; border-radius: 20px; overflow: hidden; }
+.cc-car3 .cc-slide { display: flex; flex-wrap: wrap; align-items: stretch; }
+.cc-car3 .cc-pic { flex: 1 1 320px; min-height: 280px; background-size: cover; background-position: center; }
+.cc-car3 .cc-txt { flex: 1 1 320px; padding: 32px; text-align: left; color: #fff; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.cc-car3 .cc-txt h3 { color: #fff; font-size: 1.75rem; margin: 0; }
+.cc-car3 .cc-txt p { color: #c5d3e8; margin: 0 0 8px; line-height: 1.55; }
+.cc-car3 .cc-txt .btn { align-self: flex-start; min-height: 48px; display: inline-flex; align-items: center; border-radius: 12px; font-weight: 600; }
+.cc-car3 .carousel-indicators { position: static; margin: 16px 0 0; }
+.cc-car3 .carousel-control-prev, .cc-car3 .carousel-control-next { width: 48px; }
+</style>
+<div id="carousel_cc3" class="s_carousel s_carousel_default carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+<div class="carousel-inner">
+<div class="carousel-item active" data-name="Slide"><div class="cc-slide">
+<div class="cc-pic oe_img_bg o_bg_img_center" style="background-image: url('/web/image/website.library_image_08');"/>
+<div class="cc-txt o_colored_level"><h3>Tonight's pick</h3><p>A short line about the movie. Replace this text and the picture.</p><a class="btn btn-primary" href="/catalog">Watch now</a></div>
+</div></div>
+<div class="carousel-item" data-name="Slide"><div class="cc-slide">
+<div class="cc-pic oe_img_bg o_bg_img_center" style="background-image: url('/web/image/website.library_image_03');"/>
+<div class="cc-txt o_colored_level"><h3>For the kids</h3><p>A short line about the movie. Replace this text and the picture.</p><a class="btn btn-primary" href="/catalog">Watch now</a></div>
+</div></div>
+<div class="carousel-item" data-name="Slide"><div class="cc-slide">
+<div class="cc-pic oe_img_bg o_bg_img_center" style="background-image: url('/web/image/website.library_image_02');"/>
+<div class="cc-txt o_colored_level"><h3>Late show</h3><p>A short line about the movie. Replace this text and the picture.</p><a class="btn btn-primary" href="/catalog">Watch now</a></div>
+</div></div>
+</div>
+<button class="carousel-control-prev o_not_editable" data-bs-slide="prev" data-bs-target="#carousel_cc3" role="button" aria-label="Previous" title="Previous"><span class="carousel-control-prev-icon" aria-hidden="true"/><span class="visually-hidden">Previous</span></button>
+<button class="carousel-control-next o_not_editable" data-bs-slide="next" data-bs-target="#carousel_cc3" role="button" aria-label="Next" title="Next"><span class="carousel-control-next-icon" aria-hidden="true"/><span class="visually-hidden">Next</span></button>
+<div class="carousel-indicators">
+<button type="button" data-bs-target="#carousel_cc3" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"/>
+<button type="button" data-bs-target="#carousel_cc3" data-bs-slide-to="1" aria-label="Slide 2"/>
+<button type="button" data-bs-target="#carousel_cc3" data-bs-slide-to="2" aria-label="Slide 3"/>
+</div>
+</div>
+</section>

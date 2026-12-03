@@ -1,0 +1,80 @@
+<section class="cc-hero o_colored_level pb0 pt0" data-name="CabinCast hero">
+<style>
+/* DESIGN A "Night Crossing": your current look, tidied. Dark navy, one card with the actions. */
+.cc-hero { position: relative; color: #fff; padding: 48px 16px 64px;
+  background: linear-gradient(160deg, rgba(11,27,51,.93) 0%, rgba(16,48,90,.86) 60%, rgba(14,74,107,.80) 100%),
+  url("/web/image/1051-500338d3/ChatGPT%20Image%20Dec%2016%2C%202025%2C%2006_51_10%20AM.webp") center / cover no-repeat; }
+.cc-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+.cc-copy { flex: 1 1 420px; min-width: 0; text-align: left; }
+.cc-pill { display: inline-block; font-size: 14px; font-weight: 600; color: #9fd8ff; border: 1px solid rgba(159,216,255,.45); padding: 6px 14px; border-radius: 999px; }
+.cc-hero h1.cc-title { color: #fff !important; text-align: left; font-weight: 700; line-height: 1.08; letter-spacing: -0.02em; font-size: clamp(2rem, 5vw, 3.5rem); margin: 20px 0 16px; max-width: 560px; }
+.cc-hero p.cc-lead { color: #d3dff0; font-size: 1.15rem; line-height: 1.55; margin: 0 0 28px; max-width: 480px; }
+.cc-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.cc-hero a.cc-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; box-sizing: border-box; border: 2px solid rgba(255,255,255,.6); border-radius: 12px; color: #fff; font-weight: 600; text-decoration: none; }
+.cc-hero a.cc-ghost:hover { background: rgba(255,255,255,.12); color: #fff; }
+.cc-card { flex: 0 1 440px; width: 100%; max-width: 440px; box-sizing: border-box; background: #fff; color: #0b1b33; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.35); text-align: left; }
+.cc-card h2 { margin: 0; font-size: 1.5rem; color: #0b1b33; }
+.cc-card a { text-decoration: none; }
+.cc-card a.cc-buy { display: block; min-height: 68px; box-sizing: border-box; padding: 14px 20px; border-radius: 14px; background: #f5b83d; color: #1a1200; transition: transform .15s, background .15s; }
+.cc-card a.cc-buy:hover { background: #ffc85c; transform: translateY(-2px); color: #1a1200; }
+.cc-card a.cc-buy strong { display: block; font-size: 1.2rem; }
+.cc-card a.cc-buy small { display: block; font-size: .875rem; color: #3d2c00; }
+.cc-or { display: flex; align-items: center; gap: 12px; color: #4a5a75; font-size: .875rem; }
+.cc-or::before, .cc-or::after { content: ""; flex: 1; height: 1px; background: #d5ddeb; }
+.cc-card a.cc-code { display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; background: #1d4ed8; color: #fff; font-weight: 600; font-size: 1.05rem; transition: background .15s; }
+.cc-card a.cc-code:hover { background: #1a3fae; color: #fff; }
+.cc-card a.cc-free { display: block; min-height: 56px; box-sizing: border-box; padding: 12px 16px; border: 2px solid #d5ddeb; border-radius: 12px; color: #1d4ed8; font-weight: 600; transition: background .15s; }
+.cc-card a.cc-free:hover { background: #eef3fc; }
+.cc-card a.cc-free small { display: block; font-weight: 400; font-size: .875rem; color: #4a5a75; }
+.cc-card p.cc-terms { margin: 0; font-size: .8125rem; color: #4a5a75; line-height: 1.5; }
+.cc-card p.cc-terms a { color: #1d4ed8; text-decoration: underline; }
+.cc-hero a:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+#wrap { background: #081426; }
+.cc-how { background: #0f2036; color: #fff; padding: 48px 16px; }
+.cc-how .cc-inner { display: block; }
+.cc-how h2 { font-size: 2rem; margin: 0 0 24px; color: #fff; text-align: left; }
+.cc-steps { display: flex; flex-wrap: wrap; gap: 20px; }
+.cc-step { flex: 1 1 260px; background: #14294a; border: 1px solid #243d63; border-radius: 16px; padding: 24px; text-align: left; }
+.cc-step span.cc-num { width: 40px; height: 40px; border-radius: 50%; background: #1d4ed8; color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.cc-step h3 { margin: 0 0 6px; font-size: 1.15rem; color: #fff; }
+.cc-step p { margin: 0; color: #c5d3e8; line-height: 1.55; }
+.cc-ads { background: #081426; color: #fff; padding: 56px 16px; }
+.cc-ads .cc-inner { justify-content: space-between; }
+.cc-ads h2 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.75rem); margin: 0 0 12px; text-align: left; }
+.cc-ads p { color: #d3dff0; font-size: 1.1rem; line-height: 1.55; margin: 0; max-width: 560px; }
+.cc-ads a.cc-cta { display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 14px; background: #f5b83d; color: #1a1200; font-weight: 700; text-decoration: none; }
+.cc-ads a.cc-cta:hover { background: #ffc85c; color: #1a1200; }
+</style>
+<div class="cc-inner">
+<div class="cc-copy">
+<span class="cc-pill">Onboard entertainment</span>
+<h1 class="cc-title">Watch movies and shows on your crossing.</h1>
+<p class="cc-lead">Pick a voucher, enter your code, and press play. Everything streams from the server onboard.</p>
+<div class="cc-links">
+<a class="cc-ghost" href="https://movie.cabincast.com">Already connected? Watch now →</a>
+<a class="cc-ghost" href="/catalog">Browse the movie catalog</a>
+</div>
+</div>
+<div class="cc-card">
+<h2>Get started</h2>
+<a class="cc-buy" href="/pos-self/7?access_token=b3aee38003d340e0"><strong>Buy a voucher</strong><small>Packages and prices</small></a>
+<div class="cc-or">or use a code you already have</div>
+<a class="cc-code" href="/voucher-login">Connect with voucher code</a>
+<a class="cc-free" href="/survey/start/a589a24e-e41e-4640-af39-1f5783ea1e98">Try a free pass<small>Answer a short survey to get started</small></a>
+<p class="cc-terms">By connecting you agree to our <a href="/privacy-policy">Terms of service</a>.</p>
+</div>
+</div>
+</section>
+<!--CAROUSEL-->
+<section class="cc-how" data-name="How it works">
+<div class="cc-inner"><h2>How it works</h2>
+<div class="cc-steps">
+<div class="cc-step"><span class="cc-num">1</span><h3>Choose a voucher</h3><p>Buy a package that fits your trip, or take the free pass.</p></div>
+<div class="cc-step"><span class="cc-num">2</span><h3>Enter your code</h3><p>Type it in on the connect page to join the onboard server.</p></div>
+<div class="cc-step"><span class="cc-num">3</span><h3>Press play</h3><p>Open the movie catalog and pick something to watch.</p></div>
+</div></div>
+</section>
+<section class="cc-ads" data-name="Advertise with us">
+<div class="cc-inner"><div><h2>Advertise with us</h2><p>Reach passengers while they are settled in and watching.</p></div>
+<a class="cc-cta" href="/contactus">Get in touch</a></div>
+</section>

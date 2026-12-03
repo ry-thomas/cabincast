@@ -1,0 +1,42 @@
+<!-- CAROUSEL 2 "Billboard": Odoo Carousel snippet. Full-width picture with a dark overlay, a title and a button on every slide. Edit text, buttons and backgrounds in the editor. -->
+<section class="s_carousel_wrapper cc-car2" data-snippet="s_carousel" data-name="Carousel">
+<style>
+.cc-car2 .carousel-item { min-height: 420px; }
+.cc-car2 .carousel-content { text-align: left; }
+.cc-car2 h2 { font-weight: 700; letter-spacing: -0.02em; font-size: clamp(1.8rem, 5vw, 3rem); color: #fff; }
+.cc-car2 p.lead { color: #e6eef9; max-width: 460px; }
+.cc-car2 .btn { min-height: 48px; display: inline-flex; align-items: center; border-radius: 12px; font-weight: 600; }
+</style>
+<div id="carousel_cc2" class="s_carousel s_carousel_default carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+<div class="carousel-inner">
+<div class="carousel-item active oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('/web/image/website.library_image_08');" data-name="Slide">
+<div class="o_we_bg_filter bg-black-50"/>
+<div class="container oe_unremovable"><div class="row"><div class="carousel-content col-lg-7 pb16 pt16 o_colored_level">
+<h2>New this week</h2><p class="lead">Fresh titles added to the onboard server.</p>
+<p><a class="btn btn-primary" href="/catalog">Browse the catalog</a></p>
+</div></div></div>
+</div>
+<div class="carousel-item oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('/web/image/website.library_image_03');" data-name="Slide">
+<div class="o_we_bg_filter bg-black-50"/>
+<div class="container oe_unremovable"><div class="row"><div class="carousel-content col-lg-7 pb16 pt16 o_colored_level">
+<h2>Family favourites</h2><p class="lead">Something for every age, all crossing long.</p>
+<p><a class="btn btn-primary" href="/catalog">See what is playing</a></p>
+</div></div></div>
+</div>
+<div class="carousel-item oe_img_bg o_bg_img_center pt96 pb96" style="background-image: url('/web/image/website.library_image_02');" data-name="Slide">
+<div class="o_we_bg_filter bg-black-50"/>
+<div class="container oe_unremovable"><div class="row"><div class="carousel-content col-lg-7 pb16 pt16 o_colored_level">
+<h2>No signal needed</h2><p class="lead">Everything streams from the server on this boat.</p>
+<p><a class="btn btn-primary" href="/voucher-login">Connect with a voucher</a></p>
+</div></div></div>
+</div>
+</div>
+<button class="carousel-control-prev o_not_editable" data-bs-slide="prev" data-bs-target="#carousel_cc2" role="button" aria-label="Previous" title="Previous"><span class="carousel-control-prev-icon" aria-hidden="true"/><span class="visually-hidden">Previous</span></button>
+<button class="carousel-control-next o_not_editable" data-bs-slide="next" data-bs-target="#carousel_cc2" role="button" aria-label="Next" title="Next"><span class="carousel-control-next-icon" aria-hidden="true"/><span class="visually-hidden">Next</span></button>
+<div class="carousel-indicators">
+<button type="button" data-bs-target="#carousel_cc2" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"/>
+<button type="button" data-bs-target="#carousel_cc2" data-bs-slide-to="1" aria-label="Slide 2"/>
+<button type="button" data-bs-target="#carousel_cc2" data-bs-slide-to="2" aria-label="Slide 3"/>
+</div>
+</div>
+</section>
