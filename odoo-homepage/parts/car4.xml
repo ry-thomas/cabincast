@@ -1,5 +1,5 @@
 <!-- CAROUSEL 4 "Poster shelf": a row of movie posters, several visible at once (about 5 on desktop, 2 to 3 on phones). Swipe or scroll sideways, no script needed. In the editor: click a picture to replace it, click the title or genre line to retype it, duplicate a poster to add more, and set each poster's link to the movie page. Use portrait (2:3) pictures. -->
-<section class="cc-shelf pt24 pb24 o_colored_level" data-snippet="s_cc_poster_shelf" data-name="Poster shelf">
+<section class="cc-shelf pt24 pb24 o_colored_level" data-name="Poster shelf">
 <style>
 .cc-shelf { --cc-shelf-text: #fff; --cc-shelf-sub: #c5d3e8; }
 .cc-shelf .cc-shelf-wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
