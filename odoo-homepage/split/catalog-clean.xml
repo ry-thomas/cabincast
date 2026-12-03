@@ -1,0 +1,34 @@
+<t t-name="website.catalog">
+    <t t-call="website.layout">
+        <div id="wrap" class="oe_structure oe_empty cc-dark">
+<section class="cc-cat-hero o_colored_level pb0 pt0" data-name="Catalog header">
+<div class="cc-cat-inner">
+<span class="cc-cat-pill">Onboard entertainment</span>
+<h1>Movie catalog</h1>
+<p class="cc-cat-lead">A preview of what is on the server. Connect to your voucher to watch the full library.</p>
+<div class="cc-chips" data-name="Genre buttons">
+<a class="btn cc-chip cc-on" href="/catalog" data-snippet="s_button" data-name="Button">All movies</a>
+<a class="btn cc-chip" href="/action" data-snippet="s_button" data-name="Button">Action</a>
+<a class="btn cc-chip" href="/drama" data-snippet="s_button" data-name="Button">Drama</a>
+<a class="btn cc-chip" href="/family" data-snippet="s_button" data-name="Button">Family</a>
+<a class="btn cc-chip" href="/romance" data-snippet="s_button" data-name="Button">Romance</a>
+<a class="btn cc-chip" href="/thriller" data-snippet="s_button" data-name="Button">Thriller</a>
+</div>
+</div>
+</section>
+<section class="s_image_gallery cc-cat-grid-sec o_colored_level o_nomode" data-vcss="002" data-columns="3" data-snippet="s_images_wall" data-name="Images Wall">
+<h2>Now showing</h2>
+<div class="container"><div class="row s_nb_column_fixed"><div class="col-lg-3 pb0 col-6"><img src="/web/image/1878-e6bdfe56/resizedPoster.webp" alt="" class="img img-fluid d-block rounded o_we_custom_image" data-mimetype="image/webp" data-original-id="1867" data-original-src="/web/image/1867-eb57889b/resizedPoster.jpg" data-mimetype-before-conversion="image/jpeg" data-resize-width="NaN" loading="lazy"/></div><div class="col-lg-3 col-6"><img src="/web/image/1874-4479e86c/Gran%20Turismo.webp" alt="Gran Turismo" class="img img-fluid d-block rounded o_we_custom_image" data-mimetype="image/webp" data-original-id="1869" data-original-src="/web/image/1869-31057cec/Gran%20Turismo.jpg" data-mimetype-before-conversion="image/jpeg" data-resize-width="NaN" loading="lazy"/></div><div class="col-lg-3 col-6"><img src="/web/image/1875-9cc7e4d3/resizedPoster%20%281%29.webp" alt="" class="img img-fluid d-block rounded o_we_custom_image" data-mimetype="image/webp" data-original-id="1870" data-original-src="/web/image/1870-73a8740f/resizedPoster%20%281%29.jpg" data-mimetype-before-conversion="image/jpeg" data-resize-width="NaN" loading="lazy"/></div><div class="col-lg-3 col-6"><img src="/web/image/1877-020b7ae2/resizedPoster%20%283%29.webp" alt="" class="img img-fluid d-block rounded o_we_custom_image" data-mimetype="image/webp" data-original-id="1871" data-original-src="/web/image/1871-03175eeb/resizedPoster%20%283%29.jpg" data-mimetype-before-conversion="image/jpeg" data-resize-width="NaN" loading="lazy"/></div><div class="col-lg-3 col-6"><img src="/web/image/1876-c3c02f43/shang%20chi.webp" alt="Shang-Chi" class="img img-fluid d-block rounded o_we_custom_image" data-mimetype="image/webp" data-original-id="1868" data-original-src="/web/image/1868-f38fd7eb/shang%20chi.jpg" data-mimetype-before-conversion="image/jpeg" data-resize-width="NaN" loading="lazy"/></div><div class="col-lg-3 col-6"><img src="/web/image/1873-3adfdae5/resizedPoster%20%282%29.webp" alt="" class="img img-fluid d-block rounded o_we_custom_image" data-mimetype="image/webp" data-original-id="1872" data-original-src="/web/image/1872-b9bd72a4/resizedPoster%20%282%29.jpg" data-mimetype-before-conversion="image/jpeg" data-resize-width="NaN" loading="lazy"/></div></div></div>
+</section>
+<section class="cc-cat-cta" data-name="Get a voucher">
+<div class="cc-cat-inner">
+<div><h2>Ready to watch?</h2><p>Pick a voucher, enter your code, and press play.</p></div>
+<div class="cc-cat-links">
+<a class="cc-b1" href="/pos-self/7?access_token=b3aee38003d340e0">Buy a voucher</a>
+<a class="cc-b2" href="/voucher-login">I have a code</a>
+</div>
+</div>
+</section>
+</div>
+    </t>
+</t>
