@@ -6,10 +6,10 @@
 <span class="cc-cat-pill">Movie catalog</span>
 <h1>Action movies</h1>
 <p class="cc-cat-lead">Fast, loud and fun. Pick one and press play.</p>
-<div class="cc-chips">
-<a class="cc-chip" href="/catalog">All movies</a>
-<a class="cc-chip cc-on" href="/action">Action</a>
-<a class="cc-chip" href="/drama">Drama</a>
+<div class="cc-chips" data-name="Genre buttons">
+<a class="btn cc-chip" href="/catalog" data-snippet="s_button" data-name="Button">All movies</a>
+<a class="btn cc-chip cc-on" href="/action" data-snippet="s_button" data-name="Button">Action</a>
+<a class="btn cc-chip" href="/drama" data-snippet="s_button" data-name="Button">Drama</a>
 </div>
 </div>
 </section>
