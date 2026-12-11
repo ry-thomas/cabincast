@@ -20,7 +20,7 @@
 /* These styles are here on purpose, so the page looks right even if captiveportal-style.css is an older version.
    Colours (change here): navy #0b1b33, amber #f5b83d, blue #1d4ed8 */
 
-/* Page: your background picture from /captiveportal-style.css is kept as it is, with a see-through navy layer on top.
+/* Page: your background picture with a see-through navy layer on top.
    More picture: lower the three numbers at the end of the rgba(...) values. More navy: raise them. */
 html { min-height: 100%; }
 body {
@@ -28,6 +28,9 @@ body {
     margin: 0;
     color: #0b1b33;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* The picture is set here as well, so it shows even if captiveportal-style.css does not set it.
+       The file must be uploaded in the File Manager as Background.jpg (it is then served as captiveportal-Background.jpg). */
+    background: #0b1b33 url('/captiveportal-Background.jpg') center / cover no-repeat;
 }
 body::before {
     content: "";
