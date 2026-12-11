@@ -47,28 +47,31 @@ body > main {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px 12px;
+    padding: 3vh 7.5vw;           /* 7.5% each side = the card is 85% of a phone screen */
     box-sizing: border-box;
 }
 
 /* The white card */
 body .portal-container {
     width: 100%;
-    max-width: 400px;
+    max-width: 26em;
     margin: 0 auto;
     box-sizing: border-box;
-    padding: 28px 24px;
+    padding: 1.75em 1.5em;
+    /* SIZE: everything in the card is measured in em, so the card and its text grow and shrink together.
+       To change the overall size, change the three numbers: clamp(smallest, scaling, largest). */
+    font-size: clamp(14px, min(1.1vw + 9px, 1.7vh + 6px), 24px);
     background: rgba(255,255,255,.96) !important;
     border: 0 !important;
-    border-radius: 20px !important;
-    box-shadow: 0 24px 60px rgba(0,0,0,.35) !important;
+    border-radius: 1.25em !important;
+    box-shadow: 0 1.5em 4em rgba(0,0,0,.35) !important;
     text-align: center;
 }
-body .logo-container { margin: 0 0 8px; }
+body .logo-container { margin: 0 0 .5em; }
 body .logo-container img { max-width: 100%; height: auto; }
 body .portal-container h1 {
-    margin: 4px 0 16px;
-    font-size: 1.5rem;
+    margin: .15em 0 .65em;
+    font-size: 1.5em;
     font-weight: 700;
     line-height: 1.15;
     color: #0b1b33 !important;
@@ -77,47 +80,47 @@ body .portal-container h1 {
 /* Error box (hidden until there is something to say) */
 .cc-err {
     display: none;
-    margin: 0 0 14px;
-    padding: 12px;
+    margin: 0 0 .9em;
+    padding: .75em;
     border: 1px solid #f1b0b0;
     background: #fdecec;
     color: #a31515;
-    border-radius: 12px;
+    border-radius: .75em;
     font-weight: 600;
-    font-size: .95rem;
+    font-size: .95em;
     line-height: 1.4;
     text-align: left;
 }
 
 /* Voucher code box */
-.cc-lbl { display: block; margin: 0 0 8px; font-weight: 600; color: #0b1b33; text-align: center; }
+.cc-lbl { display: block; margin: 0 0 .5em; font-weight: 600; color: #0b1b33; text-align: center; }
 .cc-wrapbox { position: relative; }
 .cc-wrapbox input {
     width: 100%;
     box-sizing: border-box;
     margin: 0;
-    padding: 14px 46px;
+    padding: .85em 2.8em;
     border: 2px solid #d5ddeb;
-    border-radius: 12px;
+    border-radius: .75em;
     background: #fff;
     color: #0b1b33;
-    font-size: 1.05rem;           /* keep at 16px or more, or iPhones zoom in when typing */
+    font-size: max(16px, 1.05em);  /* never under 16px, or iPhones zoom in when typing */
     letter-spacing: 2px;
     text-align: center;
 }
 .cc-wrapbox input:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.2); }
 .cc-wrapbox input.bad { border-color: #c62828; }
 .cc-eye {
-    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    position: absolute; right: .5em; top: 50%; transform: translateY(-50%);
     background: none; border: 0; padding: 8px; cursor: pointer; color: #4a5a75;
     display: flex; align-items: center;
 }
 .cc-eye:hover { color: #0b1b33; }
 .cc-eye:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; border-radius: 8px; }
-.cc-eye svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cc-eye svg { width: 1.4em; height: 1.4em; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Terms line */
-.cc-terms { margin: 16px 0 6px; text-align: left; font-size: .9rem; color: #4a5a75; line-height: 1.5; }
+.cc-terms { margin: 1em 0 .4em; text-align: left; font-size: .9em; color: #4a5a75; line-height: 1.5; }
 .cc-terms input { transform: scale(1.3); margin: 0 10px 0 2px; accent-color: #1d4ed8; vertical-align: middle; }
 .cc-terms label { cursor: pointer; }
 .cc-terms a { color: #1d4ed8; text-decoration: underline; }
@@ -125,10 +128,10 @@ body .portal-container h1 {
 /* Buttons: Connect = blue, 15 minute pass = outline, Purchase Voucher = amber */
 .cc-btn {
     display: flex; align-items: center; justify-content: center;
-    width: 100%; box-sizing: border-box; min-height: 52px;
-    margin: 10px 0 0; padding: 12px 16px;
-    border: 2px solid #1d4ed8; border-radius: 12px; background: #1d4ed8; color: #fff;
-    font-family: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.2;
+    width: 100%; box-sizing: border-box; min-height: 3.1em;
+    margin: .6em 0 0; padding: .7em 1em;
+    border: 2px solid #1d4ed8; border-radius: .75em; background: #1d4ed8; color: #fff;
+    font-family: inherit; font-size: 1.05em; font-weight: 700; line-height: 1.2;
     text-decoration: none; text-align: center; cursor: pointer;
     transition: background .15s, transform .15s;
 }
@@ -161,7 +164,7 @@ body .portal-container h1 {
     <div class="portal-container">
 
         <div class="logo-container">
-            <img src="/captiveportal-cc-logo.png" alt="CabinCast Logo" style="width: 150px;">
+            <img src="/captiveportal-cc-logo.png" alt="CabinCast Logo" style="width: 9.4em; max-width: 100%;">
         </div>
 
         <h1>Connect to CabinCast</h1>
