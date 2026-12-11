@@ -168,7 +168,7 @@ body .portal-container h1 {
         <div class="cc-err" id="ccErr" role="alert"></div>
 
         <!-- Do not rename auth_user, auth_pass, redirurl, zone or accept: pfSense expects these names. -->
-        <form id="ccForm" method="post" action="$PORTAL_ACTION$" novalidate>
+        <form id="ccForm" method="post" action="https://portal.cabincast.com:8003/index.php?zone=lobby" novalidate>
             <label class="cc-lbl" for="ccVoucher">Enter Voucher code:</label>
             <div class="cc-wrapbox">
                 <input type="password" id="ccVoucher" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
@@ -208,8 +208,9 @@ body .portal-container h1 {
            "After authentication Redirection URL" set, that setting can override this. */
         CONNECTED_URL: "https://cabincast.com/connected?connected=1&type=voucher",
 
-        /* The form posts here. This full address works whether this file is the Portal page or is uploaded in the
-           File Manager (pfSense only fills in $PORTAL_ACTION$ on the Portal page, not on File Manager files). */
+        /* The form posts here. It is a full address on purpose: pfSense does not fill in its placeholders in
+           File Manager files, and a placeholder left in would send guests to a "404 Not Found" page.
+           (Keep this the same as the action="..." address on the <form> line above.) */
         PORTAL_ACTION: "https://portal.cabincast.com:8003/index.php?zone=lobby",
 
         /* Seconds to wait for pfSense before telling the guest it could not connect */
