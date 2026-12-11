@@ -1,0 +1,764 @@
+/* ====================================================================
+   CABINCAST CAPTIVE PORTAL: STYLESHEET, design "Night Crossing"
+   File: captiveportal-style.css
+   Same colours and shapes as the CabinCast website.
+
+   TABLE OF CONTENTS
+    1. Settings (the numbers you are most likely to change)
+    2. Page background and base text
+    3. Page layout (centering)
+    4. Cards (the main white bounding box)
+    5. Logo
+    6. Text inside cards (headings, paragraphs, lists)
+    7. Ad banner
+    8. Buttons
+    9. Terms checkbox
+   10. Login form (voucher input)
+   11. Error messages, alerts and popups
+   12. Loading spinner and welcome popup
+   13. Animations
+   14. Terms and Privacy pages
+   15. Footer
+   16. Desktop (wide screen) tweaks
+
+   Which pages use this file:
+     Instructions page, Login page, Connected page, Logout page, Terms, Privacy
+
+   Colours used (change them with find and replace):
+     navy  #0b1b33    dark text, page tint
+     blue  #1d4ed8    main buttons (hover #1a3fae)
+     amber #f5b83d    highlight buttons (hover #ffc85c, text #1a1200)
+     line  #d5ddeb    borders      grey-text #4a5a75
+   ==================================================================== */
+
+
+/* ====================================================================
+   1. SETTINGS
+   AFFECTS: every card, and how much of the background picture shows.
+   --card-opacity : 0 = fully transparent card, 1 = solid white.
+   --tint-1/2/3   : the see-through navy layer over the picture
+                    (last number: 0 = no tint, 1 = solid navy).
+   ==================================================================== */
+:root {
+    --card-opacity: 0.96;
+    --tint-1: rgba(11, 27, 51, 0.72);
+    --tint-2: rgba(16, 48, 90, 0.62);
+    --tint-3: rgba(14, 74, 107, 0.55);
+}
+
+
+/* ====================================================================
+   2. PAGE BACKGROUND AND BASE TEXT
+   AFFECTS: the whole page behind the cards and the default font.
+   To change the background picture, replace captiveportal-Background.jpg
+   or edit the url() below. The navy layer on top is body::before.
+   ==================================================================== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100%;
+    background-color: #0b1b33;     /* shows if the picture does not load */
+    background-image: url('captiveportal-Background.jpg');
+    background-size: cover;        /* picture fills the screen */
+    background-position: center;
+    background-attachment: fixed;
+    overflow-y: auto;              /* page scrolls if content is tall */
+}
+
+body {
+    min-height: 100vh;
+    color: #0b1b33;
+}
+
+/* See-through navy layer over the picture */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(160deg, var(--tint-1) 0%, var(--tint-2) 60%, var(--tint-3) 100%);
+}
+
+
+/* ====================================================================
+   3. PAGE LAYOUT
+   AFFECTS: where everything sits on the screen. <main> centers the ad
+   and the card vertically and horizontally.
+   "gap" = the space between the ad banner and the card.
+   ==================================================================== */
+main {
+    position: relative;
+    z-index: 1;                    /* sits above the navy layer */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 24px 12px;
+    box-sizing: border-box;
+    gap: 16px;
+}
+
+
+/* ====================================================================
+   4. CARDS (the main white bounding box)
+   AFFECTS: the box that holds the logo, text and buttons.
+   - .portal-container       : standard card (Instructions, Login,
+                               Connected, Logout). Opacity comes from
+                               the setting in section 1.
+   - .portal-container-wide  : bigger card for Terms and Privacy.
+   ==================================================================== */
+.portal-container {
+    background: rgba(255, 255, 255, var(--card-opacity));
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);   /* frosted-glass blur of the photo */
+    border-radius: 20px;           /* rounded corners */
+    padding: 28px 24px;            /* space inside the card edge */
+    width: 100%;
+    max-width: 400px;              /* card never wider than this */
+    box-sizing: border-box;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    color: #0b1b33;                /* default text colour in the card */
+}
+
+.portal-container-wide {
+    width: 100%;
+    max-width: 640px;
+    margin: 24px auto;
+    padding: 28px 24px;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.96);   /* fixed, not tied to section 1 */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    color: #0b1b33;
+}
+
+
+/* ====================================================================
+   5. LOGO
+   AFFECTS: the CabinCast logo at the top of the card and its tagline.
+   (The logo's width is set on the image itself in each page: 150px.)
+   ==================================================================== */
+.logo-container {
+    margin-bottom: 12px;           /* space between logo and content */
+}
+
+.logo-container img {
+    max-width: 100%;
+    height: auto;
+}
+
+.logo-container p {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 1.1em;
+    color: #0b1b33;
+    margin-top: 10px;
+    line-height: 1.2;
+}
+
+
+/* ====================================================================
+   6. TEXT INSIDE CARDS
+   AFFECTS: headings, paragraphs and bullet lists in the card
+   (e.g. "Welcome to Cabincast!" and the instruction sentence).
+   ==================================================================== */
+.welcome-content {
+    font-size: 1.05rem;            /* base size of text in cards */
+    line-height: 1.5;
+}
+
+.portal-container h1,
+.welcome-content h1 {
+    margin: 4px 0 10px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0b1b33;
+}
+
+.portal-container h2,
+.welcome-content h2 {
+    margin: 0 0 14px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0b1b33;
+}
+
+.welcome-content p {
+    margin: 0 0 8px;
+    color: #4a5a75;
+}
+
+.welcome-content ul {
+    text-align: left;
+    padding-left: 20px;
+    color: #4a5a75;
+}
+
+
+/* ====================================================================
+   7. AD BANNER
+   AFFECTS: the rotating ad box above the card (Login and Connected).
+   - width / max-width : keep equal to the card so they line up.
+   - height            : banner height.
+   ==================================================================== */
+.ad-container {
+    width: 100%;
+    max-width: 400px;
+    height: 75px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.7);   /* shows while image loads */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ad-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;             /* image fills the box, cropped if needed */
+}
+
+
+/* ====================================================================
+   8. BUTTONS
+   AFFECTS: every button and button-style link.
+   - .portal-button         : standard blue button
+   - .portal-button-free    : white button with outline
+                              (15 minute pass, Logout)
+   - .portal-button-amber   : amber highlight button
+                              (Purchase Voucher, Watch Now if you like)
+   - .button-group          : vertical stack of buttons
+   - .cc-btn (+ .alt, .shop, .glow) : the same three looks, used by
+                              the login page
+   ==================================================================== */
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;                      /* space between stacked buttons */
+}
+
+.portal-button,
+.cc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 52px;              /* button height */
+    margin: 10px 0 0;              /* space above each button */
+    padding: 12px 16px;
+    background-color: #1d4ed8;     /* blue */
+    color: #fff;
+    border: 2px solid #1d4ed8;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color .15s, transform .15s;
+}
+
+/* Real <button> elements need extra resets so they look like the links */
+button.portal-button {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Hover: button lifts slightly */
+.portal-button:hover,
+.portal-button:focus,
+.cc-btn:hover,
+.cc-btn:focus {
+    background-color: #1a3fae;
+    border-color: #1a3fae;
+    color: #fff;
+    text-decoration: none;
+}
+.portal-button:hover,
+.cc-btn:hover { transform: translateY(-2px); }
+.portal-button:focus-visible,
+.cc-btn:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+
+/* White "secondary" button */
+.portal-button-free,
+.cc-btn.alt {
+    background-color: #fff;
+    color: #1d4ed8;
+    border: 2px solid #d5ddeb;
+}
+.portal-button-free:hover,
+.portal-button-free:focus,
+.cc-btn.alt:hover,
+.cc-btn.alt:focus {
+    background-color: #eef3fc;
+    border-color: #d5ddeb;
+    color: #1d4ed8;
+}
+
+/* Amber highlight button */
+.portal-button-amber,
+.cc-btn.shop {
+    background-color: #f5b83d;
+    border-color: #f5b83d;
+    color: #1a1200;
+}
+.portal-button-amber:hover,
+.portal-button-amber:focus,
+.cc-btn.shop:hover,
+.cc-btn.shop:focus {
+    background-color: #ffc85c;
+    border-color: #ffc85c;
+    color: #1a1200;
+}
+
+/* Glow ring (used when the address has ?pass=free) */
+.cc-btn.glow { box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.35); }
+
+/* Small icons inside buttons */
+.portal-button img {
+    height: 20px;
+    width: auto;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+/* Icons in white buttons are tinted blue to match the text */
+.portal-button-free img {
+    position: relative;
+    top: -2px;
+    filter: brightness(0) saturate(100%) invert(30%) sepia(94%) saturate(3583%) hue-rotate(193deg) brightness(100%) contrast(100%);
+}
+
+
+/* ====================================================================
+   9. TERMS CHECKBOX
+   AFFECTS: "I agree to the Terms and Privacy Policy" line.
+   - .terms-container : older pages
+   - .cc-terms        : the new login page
+   ==================================================================== */
+.terms-container,
+.cc-terms {
+    margin: 16px 0 6px;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #4a5a75;
+}
+
+.terms-container label,
+.cc-terms label {
+    cursor: pointer;
+}
+
+.terms-container input,
+.cc-terms input {
+    transform: scale(1.3);         /* makes the checkbox bigger */
+    margin: 0 10px 0 2px;
+    accent-color: #1d4ed8;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.terms-container a,
+.cc-terms a {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+
+/* ====================================================================
+   10. LOGIN FORM
+   AFFECTS: the voucher input box and form spacing.
+   - .login-form : older login page
+   - .cc-lbl, .cc-wrapbox, .cc-eye : the new login page (code box with
+     the show/hide eye button)
+   ==================================================================== */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"],
+.cc-wrapbox input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 2px solid #d5ddeb;
+    border-radius: 12px;
+    background: #fff;
+    color: #0b1b33;
+    font-size: 1.05rem;            /* keep at 16px or more, or iPhones zoom in when typing */
+    text-align: center;
+}
+
+.login-form input:focus,
+.cc-wrapbox input:focus {
+    outline: none;
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+}
+
+.login-form a {
+    color: #4a5a75;
+    text-decoration: none;
+}
+
+.cc-lbl {
+    display: block;
+    margin: 0 0 8px;
+    font-weight: 600;
+    color: #0b1b33;
+    text-align: center;
+}
+
+.cc-wrapbox { position: relative; }
+.cc-wrapbox input { margin: 0; padding: 14px 46px; letter-spacing: 2px; }
+.cc-wrapbox input.bad { border-color: #c62828; }
+
+.cc-eye {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    padding: 8px;
+    cursor: pointer;
+    color: #4a5a75;
+    display: flex;
+    align-items: center;
+}
+.cc-eye:hover { color: #0b1b33; }
+.cc-eye:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; border-radius: 8px; }
+.cc-eye svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The hidden password field (auth_pass) must never be visible */
+#auth_pass,
+label[for="auth_pass"] {
+    display: none !important;
+}
+
+
+/* ====================================================================
+   11. ERROR MESSAGES, ALERTS AND POPUPS
+   AFFECTS: red messages when a voucher is wrong or already used.
+   - .cc-err        : red box on the new login page (hidden until used)
+   - .error-message : red text line
+   - .alert         : pink box with a close (x) button
+   - .error-popup   : full-screen dark overlay with a white message box
+   ==================================================================== */
+.cc-err {
+    display: none;
+    margin: 0 0 14px;
+    padding: 12px;
+    border: 1px solid #f1b0b0;
+    background: #fdecec;
+    color: #a31515;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.error-message {
+    color: #a31515;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+.alert {
+    background-color: #fdecec;
+    color: #a31515;
+    border: 1px solid #f1b0b0;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+    position: relative;
+}
+.alert.hidden { display: none; }
+
+.close-btn {
+    background: none;
+    border: none;
+    color: #a31515;
+    font-size: 20px;
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    cursor: pointer;
+}
+
+/* Popup overlay (covers the whole screen) */
+.error-popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(8, 20, 38, 0.8);   /* dark dimming */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;                           /* sits above everything */
+}
+.error-popup.hidden { display: none; }
+
+/* White message box inside the popup */
+.error-popup-box {
+    background-color: #fff;
+    color: #0b1b33;
+    padding: 30px 32px;
+    border-radius: 20px;
+    font-size: 16px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    max-width: 340px;
+    width: 90%;
+}
+.error-popup-box .error-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+.error-popup-box p {
+    margin: 0 0 20px 0;
+    font-weight: bold;
+    line-height: 1.5;
+}
+.error-popup-box button {
+    background-color: #1d4ed8;                /* OK button */
+    color: #fff;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.error-popup-box button:hover {
+    background-color: #1a3fae;
+}
+
+
+/* ====================================================================
+   12. LOADING SPINNER AND WELCOME POPUP
+   AFFECTS: full-screen overlays.
+   - .cc-load : "Connecting..." cover on the new login page
+   - .spinner : overlay with a spinning image while loading
+   - .welcome : dark overlay with a white greeting box
+   - .spinner-dot : small spinning ring inside a card
+   ==================================================================== */
+.cc-load {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 99999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(8, 20, 38, 0.92);
+    color: #fff;
+    font-weight: 700;
+}
+.cc-load i {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    border: 4px solid rgba(255, 255, 255, 0.25);
+    border-top-color: #f5b83d;
+    border-radius: 50%;
+    animation: ccspin .8s linear infinite;
+}
+@keyframes ccspin { to { transform: rotate(360deg); } }
+
+.spinner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(8, 20, 38, 0.92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.spinner.hidden { display: none; }
+.spinner img {
+    width: 80px;
+    height: 80px;
+    animation: spin 1.2s linear infinite;   /* see section 13 */
+}
+
+.spinner-dot {
+    width: 36px;
+    height: 36px;
+    border: 4px solid #d5ddeb;
+    border-top-color: #1d4ed8;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 20px auto 0;
+}
+
+.welcome {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(8, 20, 38, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+.welcome.hidden { display: none; }
+.welcome p {
+    background-color: #fff;
+    color: #0b1b33;
+    padding: 20px 40px;
+    border-radius: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ====================================================================
+   13. ANIMATIONS
+   AFFECTS: movement effects used by other sections.
+   - shake : wiggle for errors
+   - fade  : fade-in (used by the ad banner via class .fade)
+   - spin  : rotation for the loading spinner
+   ==================================================================== */
+@keyframes shake {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(-6px); }
+    50%  { transform: translateX(6px); }
+    75%  { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes fade {
+    from { opacity: 0.3; }
+    to   { opacity: 1; }
+}
+
+.fade {
+    animation: fade 0.5s ease-in-out;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* ====================================================================
+   14. TERMS AND PRIVACY PAGES
+   AFFECTS: the long legal text and the Go Back button on
+   terms.html and privacy.html.
+   - .terms-text   : scrolling text area (max-height = how tall)
+   - .go-back-link : blue "Go Back" button under the text
+   ==================================================================== */
+.terms-text {
+    max-height: 600px;             /* text scrolls after this height */
+    overflow-y: auto;
+    padding: 0 8px;
+    line-height: 1.65;
+    text-align: left;
+    color: #2b3a55;
+}
+
+.terms-text h1,
+.terms-text h2,
+.terms-text h3,
+.terms-text h4 {
+    color: #0b1b33;
+    font-weight: 700;
+}
+
+.terms-text a {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.terms-text ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.go-back-link {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 20px auto;
+    color: #fff;
+    background-color: #1d4ed8;
+    padding: 14px 28px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: background-color 0.15s, transform 0.15s;
+}
+
+.go-back-link:hover {
+    background-color: #1a3fae;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+
+/* ====================================================================
+   15. FOOTER
+   AFFECTS: optional white text pinned to the bottom of the screen
+   (only on pages that include an element with class "footer").
+   ==================================================================== */
+.footer {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 1em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);   /* keeps text readable on photo */
+}
+
+
+/* ====================================================================
+   16. DESKTOP (WIDE SCREEN) TWEAKS
+   AFFECTS: only screens 768px wide or more (tablets, laptops).
+   Phones are not affected.
+   ==================================================================== */
+@media (min-width: 768px) {
+    .text-content {
+        columns: 2;                /* long text in two columns */
+        column-gap: 40px;
+    }
+
+    .text-content h2 {
+        column-span: all;
+    }
+}
