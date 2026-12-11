@@ -13,11 +13,11 @@
 .cc-connected-page::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
     background: linear-gradient(160deg, rgba(11,27,51,.28) 0%, rgba(16,48,90,.22) 60%, rgba(14,74,107,.18) 100%); }
 .cc-connected-page .cc-card { position: relative; width: 100%; max-width: 400px; box-sizing: border-box; padding: 28px 24px; text-align: center;
-    background: rgba(255,255,255,.96); border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    background: rgba(255,255,255,.96); border-radius: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow: hidden; }
 .cc-connected-page .cc-logo { display: block; width: 150px; max-width: 100%; height: auto; margin: 0 auto 10px; }
 .cc-connected-page .cc-check { width: 64px; height: 64px; margin: 8px auto 12px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     background: #e8f7ee; box-shadow: 0 0 0 6px rgba(46,158,68,.12); font-size: 34px; line-height: 1; }
-.cc-connected-page .cc-card::before { content: ""; display: block; height: 4px; margin: -28px -24px 22px; border-radius: 20px 20px 0 0;
+.cc-connected-page .cc-card::before { content: ""; display: block; height: 4px; margin: -28px -24px 22px;
     background: linear-gradient(90deg, #1d4ed8, #f5b83d); }
 .cc-connected-page .cc-sub { margin: 16px 0 0; font-size: .85rem; color: #6b7a93; }
 .cc-connected-page h1 { margin: 4px 0 8px; letter-spacing: -.01em; font-size: 1.5rem; font-weight: 700; line-height: 1.15; color: #0b1b33; }
