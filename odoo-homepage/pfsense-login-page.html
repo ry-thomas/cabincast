@@ -132,6 +132,7 @@ body .portal-container h1 {
 .cc-btn:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
 .cc-btn.alt { background: #fff; border-color: #d5ddeb; color: #1d4ed8; }
 .cc-btn.alt:hover, .cc-btn.alt:focus { background: #eef3fc; border-color: #d5ddeb; color: #1d4ed8; }
+.cc-btn.glow { box-shadow: 0 0 0 4px rgba(29,78,216,.35); }
 .cc-btn.shop { background: #f5b83d; border-color: #f5b83d; color: #1a1200; }
 .cc-btn.shop:hover, .cc-btn.shop:focus { background: #ffc85c; border-color: #ffc85c; color: #1a1200; }
 
@@ -223,6 +224,13 @@ body .portal-container h1 {
                                                        text: "The login service is not answering right now. Please try again in a moment." }
     ];
     var MSG_FALLBACK = "Login failed. Please check your voucher code and try again.";
+
+    /* Error codes. If FreeRADIUS sends one of these words as its reply message, the matching text is shown.
+       To add a code, add a line: CODE_NAME: "Message for the guest". */
+    var MSG_CODES = {
+        ERR_FREE_SESSION_USED: "You have already used the 15 minute pass. Please purchase a voucher.",
+        ERR_GENERIC: "Login failed. Please check your voucher code and try again."
+    };
     /* ============================================================== */
 
     function el(id) { return document.getElementById(id); }
@@ -241,7 +249,9 @@ body .portal-container h1 {
     var raw = (el("pfMsg").textContent || "").replace(/^\s+|\s+$/g, "");
     if (raw && raw.charAt(0) !== "$") {           /* a leading $ means pfSense did not fill the placeholder */
         var low = raw.toLowerCase(), text = MSG_FALLBACK;
-        for (var i = 0; i < MSG_RULES.length; i++) {
+        if (/^[A-Z][A-Z0-9_]{2,40}$/.test(raw)) {
+            text = MSG_CODES.hasOwnProperty(raw) ? MSG_CODES[raw] : MSG_FALLBACK;
+        } else for (var i = 0; i < MSG_RULES.length; i++) {
             var hit = false;
             for (var j = 0; j < MSG_RULES[i].words.length; j++) {
                 if (low.indexOf(MSG_RULES[i].words[j]) !== -1) { hit = true; break; }
@@ -261,26 +271,49 @@ body .portal-container h1 {
     });
     box.addEventListener("input", clearErr);
 
-    /* 3. Checks before sending, then send */
-    form.addEventListener("submit", function (ev) {
-        var code = box.value.replace(/^\s+|\s+$/g, "");
-        if (!code) { ev.preventDefault(); showErr("Please enter your voucher code.", true); box.focus(); return; }
-        if (!terms.checked) { ev.preventDefault(); showErr("Please accept the Terms and Privacy Policy."); return; }
+    /* 3. Fill the hidden fields, show "Connecting..." and send the code to pfSense */
+    function sendCode(code) {
         el("ccUser").value = code;
         el("ccPass").value = code;
         el("ccRedir").value = CFG.CONNECTED_URL;
         el("ccLoad").style.display = "flex";
+        form.submit();
         /* If nothing happens (for example the phone is not on the CabinCast Wi-Fi), do not leave the guest stuck */
         setTimeout(function () {
             el("ccLoad").style.display = "none";
             showErr("Could not connect. Make sure you are on the CabinCast Wi-Fi and try again.");
         }, CFG.TIMEOUT_SECONDS * 1000);
+    }
+
+    /* Connect button (or Enter key): checks first, then sends */
+    form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var code = box.value.replace(/^\s+|\s+$/g, "");
+        if (!code) { showErr("Please enter your voucher code.", true); box.focus(); return; }
+        if (!terms.checked) { showErr("Please accept the Terms and Privacy Policy."); return; }
+        sendCode(code);
     });
 
     /* 4. The 15 minute pass also needs the terms ticked */
     el("ccFree").addEventListener("click", function (ev) {
         if (!terms.checked) { ev.preventDefault(); showErr("Please accept the Terms and Privacy Policy."); }
     });
+
+    var params = new URLSearchParams(window.location.search);
+
+    /* ?pass=free: highlight the 15 minute pass button */
+    if (params.get("pass") === "free") { el("ccFree").className += " glow"; }
+
+    /* ?voucher=CODE (printed QR codes): fill the code, tick the terms box and log in straight away */
+    var q = params.get("voucher");
+    if (q && /^[A-Za-z0-9_-]{1,64}$/.test(q)) {
+        box.value = q;
+        terms.checked = true;
+        sendCode(q);
+    }
+
+    /* Back button: hide the "Connecting..." cover if the browser restores this page */
+    window.addEventListener("pageshow", function () { el("ccLoad").style.display = "none"; });
 })();
 </script>
 </body>
