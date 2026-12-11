@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CabinCast WiFi</title>
+<!-- ============================================================================
+     CabinCast captive portal LOGIN page, design "Night Crossing" (same look as the Odoo voucher login).
+     Upload this ONE file in BOTH places in pfSense:
+       Services > Captive Portal > (your zone) > Portal page contents
+       Services > Captive Portal > (your zone) > Authentication error page contents
+     When pfSense refuses a login it shows this same page again with the reason in $PORTAL_MESSAGE$,
+     and the page turns that reason into a clear message above the code box.
+     Needs these files uploaded in pfSense: captiveportal-style.css (your background picture) and
+     captiveportal-cc-logo.png (your logo).
+     ============================================================================ -->
+<link rel="stylesheet" href="/captiveportal-style.css">
+<style>
+/* Colours (change here): navy #0b1b33, amber #f5b83d, blue #1d4ed8 */
+
+/* Page: your background picture from /captiveportal-style.css is kept as it is, with a see-through navy layer on top.
+   More picture: lower the three numbers at the end of the rgba(...) values. More navy: raise them. */
+html { min-height: 100%; }
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: #0b1b33;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(160deg, rgba(11,27,51,.72) 0%, rgba(16,48,90,.62) 60%, rgba(14,74,107,.55) 100%);
+}
+body > main {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 12px;
+    box-sizing: border-box;
+}
+
+/* The white card */
+body .portal-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 28px 24px;
+    background: rgba(255,255,255,.96) !important;
+    border: 0 !important;
+    border-radius: 20px !important;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35) !important;
+    text-align: center;
+}
+body .logo-container { margin: 0 0 8px; }
+body .logo-container img { max-width: 100%; height: auto; }
+body .portal-container h1 {
+    margin: 4px 0 16px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #0b1b33 !important;
+}
+
+/* Error box (hidden until there is something to say) */
+.cc-err {
+    display: none;
+    margin: 0 0 14px;
+    padding: 12px;
+    border: 1px solid #f1b0b0;
+    background: #fdecec;
+    color: #a31515;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: .95rem;
+    line-height: 1.4;
+    text-align: left;
+}
+
+/* Voucher code box */
+.cc-lbl { display: block; margin: 0 0 8px; font-weight: 600; color: #0b1b33; text-align: center; }
+.cc-wrapbox { position: relative; }
+.cc-wrapbox input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 14px 46px;
+    border: 2px solid #d5ddeb;
+    border-radius: 12px;
+    background: #fff;
+    color: #0b1b33;
+    font-size: 1.05rem;           /* keep at 16px or more, or iPhones zoom in when typing */
+    letter-spacing: 2px;
+    text-align: center;
+}
+.cc-wrapbox input:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 3px rgba(29,78,216,.2); }
+.cc-wrapbox input.bad { border-color: #c62828; }
+.cc-eye {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    background: none; border: 0; padding: 8px; cursor: pointer; color: #4a5a75;
+    display: flex; align-items: center;
+}
+.cc-eye:hover { color: #0b1b33; }
+.cc-eye:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; border-radius: 8px; }
+.cc-eye svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Terms line */
+.cc-terms { margin: 16px 0 6px; text-align: left; font-size: .9rem; color: #4a5a75; line-height: 1.5; }
+.cc-terms input { transform: scale(1.3); margin: 0 10px 0 2px; accent-color: #1d4ed8; vertical-align: middle; }
+.cc-terms label { cursor: pointer; }
+.cc-terms a { color: #1d4ed8; text-decoration: underline; }
+
+/* Buttons: Connect = blue, 15 minute pass = outline, Purchase Voucher = amber */
+.cc-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; box-sizing: border-box; min-height: 52px;
+    margin: 10px 0 0; padding: 12px 16px;
+    border: 2px solid #1d4ed8; border-radius: 12px; background: #1d4ed8; color: #fff;
+    font-family: inherit; font-size: 1.05rem; font-weight: 700; line-height: 1.2;
+    text-decoration: none; text-align: center; cursor: pointer;
+    transition: background .15s, transform .15s;
+}
+.cc-btn:hover, .cc-btn:focus { background: #1a3fae; border-color: #1a3fae; color: #fff; text-decoration: none; }
+.cc-btn:hover { transform: translateY(-2px); }
+.cc-btn:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+.cc-btn.alt { background: #fff; border-color: #d5ddeb; color: #1d4ed8; }
+.cc-btn.alt:hover, .cc-btn.alt:focus { background: #eef3fc; border-color: #d5ddeb; color: #1d4ed8; }
+.cc-btn.shop { background: #f5b83d; border-color: #f5b83d; color: #1a1200; }
+.cc-btn.shop:hover, .cc-btn.shop:focus { background: #ffc85c; border-color: #ffc85c; color: #1a1200; }
+
+/* Full-screen "Connecting..." cover */
+.cc-load {
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 99999;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(8,20,38,.92); color: #fff; font-weight: 700;
+}
+.cc-load i {
+    width: 44px; height: 44px; margin-bottom: 14px;
+    border: 4px solid rgba(255,255,255,.25); border-top-color: #f5b83d; border-radius: 50%;
+    animation: ccspin .8s linear infinite;
+}
+@keyframes ccspin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<main>
+    <div class="portal-container">
+
+        <div class="logo-container">
+            <img src="/captiveportal-cc-logo.png" alt="CabinCast Logo" style="width: 150px;">
+        </div>
+
+        <h1>Connect to CabinCast</h1>
+
+        <!-- pfSense puts its reason for refusing a login here. It is empty on a normal visit. -->
+        <div id="pfMsg" style="display:none">$PORTAL_MESSAGE$</div>
+        <div class="cc-err" id="ccErr" role="alert"></div>
+
+        <!-- Do not rename auth_user, auth_pass, redirurl, zone or accept: pfSense expects these names. -->
+        <form id="ccForm" method="post" action="$PORTAL_ACTION$" novalidate>
+            <label class="cc-lbl" for="ccVoucher">Enter Voucher code:</label>
+            <div class="cc-wrapbox">
+                <input type="password" id="ccVoucher" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+                <button type="button" class="cc-eye" id="ccEye" aria-label="Show voucher code">
+                    <svg id="ccEyeOpen" viewBox="0 0 24 24" style="display:none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg id="ccEyeOff" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+            </div>
+
+            <input type="hidden" name="auth_user" id="ccUser">
+            <input type="hidden" name="auth_pass" id="ccPass">
+            <input type="hidden" name="redirurl" id="ccRedir">
+            <input type="hidden" name="zone" value="lobby">
+            <input type="hidden" name="accept" value="Continue">
+
+            <div class="cc-terms">
+                <input type="checkbox" id="ccTerms">
+                <label for="ccTerms">I agree to the <a id="ccTermsLink" href="https://cabincast.com/terms" target="_blank" rel="noopener">Terms</a> and
+                <a id="ccPrivLink" href="https://cabincast.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a></label>
+            </div>
+
+            <button type="submit" class="cc-btn" id="ccConnect">Connect</button>
+        </form>
+
+        <a class="cc-btn alt" id="ccFree" href="https://cabincast.com/survey/start/a589a24e-e41e-4640-af39-1f5783ea1e98">15 minute pass</a>
+        <a class="cc-btn shop" id="ccShop" href="https://cabincast.com/pos-self/7?access_token=b3aee38003d340e0">Purchase Voucher</a>
+    </div>
+</main>
+
+<div class="cc-load" id="ccLoad"><i></i>Connecting...</div>
+
+<script>
+(function () {
+    /* ========================== SETTINGS ========================== */
+    var CFG = {
+        /* Where the guest lands after a successful login (must be the full address). If pfSense has
+           "After authentication Redirection URL" set, that setting can override this. */
+        CONNECTED_URL: "https://cabincast.com/connected?connected=1&type=voucher",
+
+        /* The form posts here. Leave "" to use the address pfSense gives this page ($PORTAL_ACTION$). */
+        PORTAL_ACTION: "",
+
+        /* Seconds to wait for pfSense before telling the guest it could not connect */
+        TIMEOUT_SECONDS: 20
+    };
+
+    /* Messages. pfSense's reason is matched by the words in it, top to bottom, first match wins.
+       To change a message, edit the text. To catch a new reason, add a line with a word that pfSense uses. */
+    var MSG_RULES = [
+        { words: ["expired"],                          text: "This voucher has expired. Please purchase a new one." },
+        { words: ["already", "in use", "used"],        text: "This voucher is already in use or has been used up. Please purchase a new one." },
+        { words: ["invalid", "incorrect", "wrong", "credentials", "not found", "denied", "reject"],
+                                                       text: "That voucher code is not valid. Check it and try again." },
+        { words: ["unavailable", "timeout", "timed out", "unreachable", "server", "radius"],
+                                                       text: "The login service is not answering right now. Please try again in a moment." }
+    ];
+    var MSG_FALLBACK = "Login failed. Please check your voucher code and try again.";
+    /* ============================================================== */
+
+    function el(id) { return document.getElementById(id); }
+    var form = el("ccForm"), box = el("ccVoucher"), err = el("ccErr"), terms = el("ccTerms");
+
+    function showErr(text, markCode) {
+        err.textContent = text;
+        err.style.display = "block";
+        box.className = markCode ? "bad" : "";
+    }
+    function clearErr() { err.style.display = "none"; box.className = ""; }
+
+    if (CFG.PORTAL_ACTION) { form.action = CFG.PORTAL_ACTION; }
+
+    /* 1. Error coming back from pfSense: turn its reason into a friendly message */
+    var raw = (el("pfMsg").textContent || "").replace(/^\s+|\s+$/g, "");
+    if (raw && raw.charAt(0) !== "$") {           /* a leading $ means pfSense did not fill the placeholder */
+        var low = raw.toLowerCase(), text = MSG_FALLBACK;
+        for (var i = 0; i < MSG_RULES.length; i++) {
+            var hit = false;
+            for (var j = 0; j < MSG_RULES[i].words.length; j++) {
+                if (low.indexOf(MSG_RULES[i].words[j]) !== -1) { hit = true; break; }
+            }
+            if (hit) { text = MSG_RULES[i].text; break; }
+        }
+        showErr(text, true);
+    }
+
+    /* 2. Show / hide the code */
+    el("ccEye").addEventListener("click", function () {
+        var hidden = box.type === "password";
+        box.type = hidden ? "text" : "password";
+        el("ccEyeOpen").style.display = hidden ? "block" : "none";
+        el("ccEyeOff").style.display = hidden ? "none" : "block";
+        this.setAttribute("aria-label", hidden ? "Hide voucher code" : "Show voucher code");
+    });
+    box.addEventListener("input", clearErr);
+
+    /* 3. Checks before sending, then send */
+    form.addEventListener("submit", function (ev) {
+        var code = box.value.replace(/^\s+|\s+$/g, "");
+        if (!code) { ev.preventDefault(); showErr("Please enter your voucher code.", true); box.focus(); return; }
+        if (!terms.checked) { ev.preventDefault(); showErr("Please accept the Terms and Privacy Policy."); return; }
+        el("ccUser").value = code;
+        el("ccPass").value = code;
+        el("ccRedir").value = CFG.CONNECTED_URL;
+        el("ccLoad").style.display = "flex";
+        /* If nothing happens (for example the phone is not on the CabinCast Wi-Fi), do not leave the guest stuck */
+        setTimeout(function () {
+            el("ccLoad").style.display = "none";
+            showErr("Could not connect. Make sure you are on the CabinCast Wi-Fi and try again.");
+        }, CFG.TIMEOUT_SECONDS * 1000);
+    });
+
+    /* 4. The 15 minute pass also needs the terms ticked */
+    el("ccFree").addEventListener("click", function (ev) {
+        if (!terms.checked) { ev.preventDefault(); showErr("Please accept the Terms and Privacy Policy."); }
+    });
+})();
+</script>
+</body>
+</html>
