@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CabinCast - Connected</title>
+<!-- ============================================================================
+     CabinCast CONNECTED page, design "Night Crossing". Guests land here after a successful login.
+     Needs these files uploaded in pfSense: captiveportal-style.css (the new shared stylesheet)
+     and captiveportal-cc-logo.png (your logo).
+     To change where a button goes, edit its href below.
+     ============================================================================ -->
+<link rel="stylesheet" href="/captiveportal-style.css">
+<style>
+/* The text and buttons fade in one after another. To turn it off, delete this block and the script at the bottom. */
+.step { opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .6s; }
+.step.show { opacity: 1; transform: none; }
+/* Small "Log out" link under the buttons */
+.cc-logout { display: inline-block; margin-top: 16px; color: #4a5a75; font-size: .95rem; text-decoration: underline; }
+.cc-logout:hover { color: #0b1b33; }
+</style>
+</head>
+<body>
+
+<main>
+    <div class="portal-container">
+
+        <div class="logo-container">
+            <img src="/captiveportal-cc-logo.png" alt="CabinCast Logo" style="width: 150px;">
+        </div>
+
+        <div class="welcome-content">
+            <h1 class="step" id="s1">You're Connected!</h1>
+            <p class="step" id="s2">What would you like to do?</p>
+
+            <a class="portal-button portal-button-amber step" id="s3" href="https://movie.cabincast.com">Watch a movie</a>
+            <a class="portal-button step" id="s4" href="https://www.google.com">Browse the web</a>
+            <a class="portal-button portal-button-free step" id="s5" href="https://cabincast.com">Visit CabinCast</a>
+
+            <!-- Log out: pfSense shows its logout page to a logged-in guest who opens the portal address. Change this address if yours is different. -->
+            <a class="cc-logout step" id="s6" href="https://portal.cabincast.com:8003/index.php?zone=lobby">Log out</a>
+        </div>
+
+    </div>
+</main>
+
+<script>
+['s1', 's2', 's3', 's4', 's5', 's6'].forEach(function (id, i) {
+    setTimeout(function () { document.getElementById(id).classList.add('show'); }, 300 + i * 400);
+});
+</script>
+</body>
+</html>
