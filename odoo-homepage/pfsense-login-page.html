@@ -72,8 +72,9 @@
            "After authentication Redirection URL" set, that setting can override this. */
         CONNECTED_URL: "https://cabincast.com/connected?connected=1&type=voucher",
 
-        /* The form posts here. Leave "" to use the address pfSense gives this page ($PORTAL_ACTION$). */
-        PORTAL_ACTION: "",
+        /* The form posts here. This full address works whether this file is the Portal page or is uploaded in the
+           File Manager (pfSense only fills in $PORTAL_ACTION$ on the Portal page, not on File Manager files). */
+        PORTAL_ACTION: "https://portal.cabincast.com:8003/index.php?zone=lobby",
 
         /* Seconds to wait for pfSense before telling the guest it could not connect */
         TIMEOUT_SECONDS: 20
@@ -111,8 +112,13 @@
 
     if (CFG.PORTAL_ACTION) { form.action = CFG.PORTAL_ACTION; }
 
-    /* 1. Error coming back from pfSense: turn its reason into a friendly message */
+    var params = new URLSearchParams(window.location.search);
+
+    /* 1. Error coming back from pfSense: turn its reason into a friendly message.
+       The reason arrives in $PORTAL_MESSAGE$ (page used as the Portal / error page) or in ?error=...
+       (page uploaded in the File Manager, reached from the error page). */
     var raw = (el("pfMsg").textContent || "").replace(/^\s+|\s+$/g, "");
+    if (!raw || raw.charAt(0) === "$") { raw = (params.get("error") || "").replace(/^\s+|\s+$/g, "").substring(0, 200); }
     if (raw && raw.charAt(0) !== "$") {           /* a leading $ means pfSense did not fill the placeholder */
         var low = raw.toLowerCase(), text = MSG_FALLBACK;
         if (/^[A-Z][A-Z0-9_]{2,40}$/.test(raw)) {
@@ -164,8 +170,6 @@
     el("ccFree").addEventListener("click", function (ev) {
         if (!terms.checked) { ev.preventDefault(); showErr("Please accept the Terms and Privacy Policy."); }
     });
-
-    var params = new URLSearchParams(window.location.search);
 
     /* ?pass=free: highlight the 15 minute pass button */
     if (params.get("pass") === "free") { el("ccFree").className += " glow"; }

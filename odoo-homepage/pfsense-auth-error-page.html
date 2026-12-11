@@ -4,23 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CabinCast WiFi</title>
-<!-- pfSense "Authentication error page" for the captive portal.
-     Upload under: Services > Captive Portal > (your zone) > Authentication error page contents.
-     pfSense shows this page when a voucher is refused. It fills in $PORTAL_MESSAGE$ with its reason.
-     This page sends the guest straight back to the Odoo login page with ?error=..., which the login page shows as a red message. -->
-<noscript><meta http-equiv="refresh" content="0;url=https://cabincast.com/voucher-login?error=ERR_GENERIC"></noscript>
+<!-- ============================================================================
+     pfSense "Authentication error page", used when the login page is uploaded in the File Manager
+     as voucher-login.html. Upload this under:
+       Services > Captive Portal > (your zone) > Authentication error page contents
+     pfSense shows it when a voucher is refused and fills in $PORTAL_MESSAGE$ with the reason.
+     This page sends the guest straight back to the login page with ?error=<reason>,
+     and the login page turns that reason into a clear message.
+     (If you use the login page itself as the error page, you do not need this file.)
+     ============================================================================ -->
+<noscript><meta http-equiv="refresh" content="0;url=/captiveportal-voucher-login.html?error=ERR_GENERIC"></noscript>
 </head>
 <body>
 <div id="pfMsg" style="display:none">$PORTAL_MESSAGE$</div>
 <p>Login failed. Returning to the login page...</p>
 <script>
 (function () {
-    var LOGIN = "https://cabincast.com/voucher-login";
-    var msg = (document.getElementById("pfMsg").textContent || "").toLowerCase();
-    /* The free pass has its own message in the login page. Change the words below to match what pfSense says for it. */
-    var code = (msg.indexOf("free") !== -1 && (msg.indexOf("used") !== -1 || msg.indexOf("already") !== -1))
-        ? "ERR_FREE_SESSION_USED" : "ERR_GENERIC";
-    window.location.replace(LOGIN + "?error=" + code);
+    var LOGIN = "/captiveportal-voucher-login.html";
+    var msg = (document.getElementById("pfMsg").textContent || "").replace(/^\s+|\s+$/g, "").substring(0, 200);
+    if (!msg || msg.charAt(0) === "$") { msg = "ERR_GENERIC"; }
+    window.location.replace(LOGIN + "?error=" + encodeURIComponent(msg));
 })();
 </script>
 </body>
