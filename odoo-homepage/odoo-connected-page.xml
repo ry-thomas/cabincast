@@ -9,7 +9,7 @@
    SIZE: everything inside the card is measured in em, so the card and its text grow and shrink together with the screen.
    To make it bigger or smaller overall, change the three numbers in "font-size: clamp(smallest, scaling, largest)" on .cc-card.
    Colours: navy #0b1b33, amber #f5b83d, blue #1d4ed8 */
-.cc-connected-page { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3vh 4vw; box-sizing: border-box;
+.cc-connected-page { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3vh 7.5vw; box-sizing: border-box;
     background: #0b1b33 url("/web/image/1052-bb044ccd/ChatGPT%20Image%20Dec%2016%2C%202025%2C%2006_51_10%20AM.webp") center / cover no-repeat;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #0b1b33; }
 .cc-connected-page::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
